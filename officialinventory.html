@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Inventory Management | The Digital Institution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "secondary": "#515f74",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "outline": "#737780",
+            "tertiary": "#381300",
+            "surface-container-high": "#dee8ff",
+            "on-secondary-fixed-variant": "#3a485b",
+            "secondary-fixed-dim": "#b9c7df",
+            "surface-container": "#e7eeff",
+            "surface": "#f9f9ff",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#a7c8ff",
+            "primary": "#001e40",
+            "primary-fixed": "#d5e3ff",
+            "on-primary-fixed-variant": "#1f477b",
+            "tertiary-fixed-dim": "#ffb690",
+            "on-tertiary-container": "#d8885c",
+            "background": "#f9f9ff",
+            "surface-tint": "#3a5f94",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#d5e3fc",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#cfdaf2",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#723610",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ecf1ff",
+            "secondary-container": "#d5e3fc",
+            "on-secondary-container": "#57657a",
+            "on-primary-container": "#799dd6",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#341100",
+            "on-primary-fixed": "#001b3c",
+            "surface-container-highest": "#d8e3fb",
+            "inverse-surface": "#263143",
+            "inverse-primary": "#a7c8ff",
+            "surface-variant": "#d8e3fb",
+            "on-surface-variant": "#43474f",
+            "outline-variant": "#c3c6d1",
+            "tertiary-fixed": "#ffdbca",
+            "surface-container-low": "#f0f3ff",
+            "primary-container": "#003366",
+            "on-secondary-fixed": "#0d1c2e",
+            "tertiary-container": "#592300",
+            "on-background": "#111c2d",
+            "on-surface": "#111c2d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+
+  <!-- TopNavBar -->
+  <header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+    <div class="flex items-center space-x-8"></div>
+    <div class="flex items-center space-x-4">
+      <div class="relative hidden lg:block"></div>
+      <div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+        <a href="officialprofile.html">
+          <img alt="Administrator Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SideNavBar -->
+  <aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+    <div class="px-6 mb-8">
+      <h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+      <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+    </div>
+    <nav class="flex-1 px-2 space-y-1">
+      <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="dashboardofficial.html">
+        <span class="material-symbols-outlined">dashboard</span><span>Dashboard</span>
+      </a>
+      <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+        <span class="material-symbols-outlined">group</span><span>User Profiles</span>
+      </a>
+      <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialfacilities.html">
+        <span class="material-symbols-outlined">domain</span><span>Facilities</span>
+      </a>
+      <a class="flex items-center space-x-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="officialinventory.html">
+        <span class="material-symbols-outlined">inventory_2</span><span>Inventory</span>
+      </a>
+      <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+        <span class="material-symbols-outlined">event_available</span><span>Reservations</span>
+      </a>
+      <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+        <span class="material-symbols-outlined">analytics</span><span>Events</span>
+      </a>
+
+      <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+        <span class="material-symbols-outlined">history_edu</span><span>Logs</span>
+      </a>
+
+    </nav>
+
+    <!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-1 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+  </aside>
+
+  <!-- Main Canvas -->
+  <main class="ml-64 min-h-screen relative">
+    <div class="backdrop-blur-sm px-8 py-2 text-[15px] font-bold uppercase tracking-[0.2em] text-on-surface-variant border-b border-outline-variant/10">
+      Navigation / Inventory
+    </div>
+
+    <div class="p-8 max-w-7xl ml-0 space-y-12">
+
+      <!-- Header Section -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <h1 class="text-5xl font-black text-primary tracking-tighter mb-2">Inventory Management</h1>
+          <p class="text-on-surface-variant text-lg font-medium leading-relaxed">Monitor and manage community equipment and resources. Ensure institutional assets are accounted for and maintained.</p>
+        </div>
+        <!-- ★ Button wired to modal -->
+        <button id="add-equipment-btn"
+          class="bg-primary text-on-primary px-6 py-3.5 rounded-lg flex items-center gap-3 font-bold shadow-lg shadow-primary/20 scale-95 active:scale-100 transition-transform">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Add New Equipment</span>
+        </button>
+      </div>
+      
+      <!-- Filters + Table -->
+      <div class="flex flex-col gap-6">
+        <div class="bg-surface-container-low p-4 rounded-xl flex flex-wrap items-center gap-4">
+          <div class="flex-1 min-w-[300px] relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+            <input class="w-full bg-surface-container-lowest border-none py-3 pl-12 pr-4 rounded-lg focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-on-surface-variant/40" placeholder="Search Name..." type="text"/>
+          </div>
+          <div class="flex gap-2">
+            <button class="bg-surface-container-highest px-4 py-3 rounded-lg text-sm font-semibold text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]">filter_list</span>Filter Category
+            </button>
+            <button class="bg-surface-container px-4 py-3 rounded-lg text-sm font-semibold text-on-secondary-container flex items-center gap-2">
+              Electronics<span class="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class=" items-start">
+
+          <!-- Table -->
+          <div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low">
+                  <th class="px-6 py-4 label-font text-xs font-bold uppercase tracking-widest text-on-surface-variant">Item Name</th> 
+                  <th class="px-6 py-4 label-font text-xs font-bold uppercase tracking-widest text-on-surface-variant">Stock</th>
+                  <th class="px-6 py-4 label-font text-xs font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+                  <th class="px-6 py-4 label-font text-xs font-bold uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody
+    id="inventory-table-body"
+    class="divide-y divide-surface-container-low"
+>
+                <!-- Row 1 -->
+                <tr class="hover:bg-surface-container/30 transition-colors group">
+                  <td class="px-6 py-5">
+                    <div class="flex items-center gap-4">
+                      <div class="w-12 h-12 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+                        <img alt="EPSON Projector X-90" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgKgkWVtrdppnmxNamgCUvyJH3kkfIc7IUEVWdkl38mCio7JTuIeDcqwxH_UKoeIm8JgQPluG27S4ms1sXUFSE076S2IVhFZywzYEA2_rcKK-KtYbCxiXbtch4LQUoSFsctHj18LL3k6qNv-_6HtsIa4gpEMo0qxVg_iMsByp0UwlZHeEHaayyTCKANAYQsyzIyZqu5OuX3ZCsdqagfA2HcP6MT9FYnc9g4p43UvxKgSu8kT1A4-9DIouMQkJWNzWSTZrvoNt4JlY"/>
+                      </div>
+                      <div>
+                        <div class="font-bold text-primary group-hover:text-primary-container">EPSON Projector X-90</div>
+                        <div class="text-[11px] font-medium text-on-surface-variant">SN: EP-2023-0091</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-5"><span class="bg-surface-container-low px-3 py-1 rounded text-xs font-bold text-on-secondary-container">Electronics</span></td>
+                  <td class="px-6 py-5"><div class="text-sm font-bold text-primary">02 / 02</div><div class="text-[10px] text-on-surface-variant">Available</div></td>
+                  <td class="px-6 py-5"><div class="flex items-center gap-1.5 text-green-700"><span class="w-2 h-2 rounded-full bg-green-600"></span><span class="text-xs font-bold">In Stock</span></div></td>
+                  <td class="px-6 py-5 text-right"><div class="flex justify-end gap-2"><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span></button><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span></button></div></td>
+                </tr>
+                <!-- Row 2 -->
+                <tr class="hover:bg-surface-container/30 transition-colors group">
+                  <td class="px-6 py-5">
+                    <div class="flex items-center gap-4">
+                      <div class="w-12 h-12 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+                        <img alt="Plastic Chairs (Blue)" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPBRXZExjHVXU03OsOni6xdl2RkeaIMQIPjKKbIr3SJYr8NNiJ7k6CwDjtX01CSGO26og87y5gBxSAFRP0tkLcnJAxfawThLbhDpVpk8doBB18tLcc15h1yP7u86fxxIaeWl6uQPLaWqNsdunSuCoOcBRrXeP_TqImc__n1IIFl2i0sRtoTkJXiVpfZQCCr2VXj2m1DS4FyyFoy22Ugl3w7hI6JdYfY_UscEAuoaupgr2j-okmkNnkSD2WN-y5IpKytigr3xpdDVA"/>
+                      </div>
+                      <div>
+                        <div class="font-bold text-primary group-hover:text-primary-container">Plastic Chairs (Blue)</div>
+                        <div class="text-[11px] font-medium text-on-surface-variant">Bulk Asset ID: PC-001</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-5"><span class="bg-surface-container-low px-3 py-1 rounded text-xs font-bold text-on-secondary-container">Furniture</span></td>
+                  <td class="px-6 py-5"><div class="text-sm font-bold text-primary">145 / 150</div><div class="text-[10px] text-on-surface-variant">Available</div></td>
+                  <td class="px-6 py-5"><div class="flex items-center gap-1.5 text-orange-700"><span class="w-2 h-2 rounded-full bg-orange-500"></span><span class="text-xs font-bold">Low Stock</span></div></td>
+                  <td class="px-6 py-5 text-right"><div class="flex justify-end gap-2"><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span></button><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span></button></div></td>
+                </tr>
+                <!-- Row 3 -->
+                <tr class="hover:bg-surface-container/30 transition-colors group">
+                  <td class="px-6 py-5">
+                    <div class="flex items-center gap-4">
+                      <div class="w-12 h-12 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+                        <img alt="Cleaning Kits" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGpswXEGOS7VMmAwfez45tkEwbiKnq4BUWL_5_hag9n8L8Og5vjSz2fuHLL3gDt92kOoMu7RMMs6492CsMyodvYOgjvD-szekoBV9ebJTHskbejZeXFGHsQxCM9TBKjX3BscLcOvWxG0Q7U1UnhA1ZN6vAX_L5F2Y56taZq2a23fkVjuJeGX82zgdBRjI34BXd88J3zZiIHpQGxUPEOld2q8wvzFKQ5iVyvkdN5RnOkotktfecxECA1ekgJxTF1OqIP_Ky4WF0KpI"/>
+                      </div>
+                      <div>
+                        <div class="font-bold text-primary group-hover:text-primary-container">Cleaning Kits</div>
+                        <div class="text-[11px] font-medium text-on-surface-variant">Consumable Batch A</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-5"><span class="bg-surface-container-low px-3 py-1 rounded text-xs font-bold text-on-secondary-container">Tools</span></td>
+                  <td class="px-6 py-5"><div class="text-sm font-bold text-primary">00 / 25</div><div class="text-[10px] text-on-surface-variant">Available</div></td>
+                  <td class="px-6 py-5"><div class="flex items-center gap-1.5 text-error"><span class="w-2 h-2 rounded-full bg-error"></span><span class="text-xs font-bold">Out of Stock</span></div></td>
+                  <td class="px-6 py-5 text-right"><div class="flex justify-end gap-2"><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span></button><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span></button></div></td>
+                </tr>
+                <!-- Row 4 -->
+                <tr class="hover:bg-surface-container/30 transition-colors group">
+                  <td class="px-6 py-5">
+                    <div class="flex items-center gap-4">
+                      <div class="w-12 h-12 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+                        <img alt="Public Address System" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG0PdWG47urNsQ-DrnJEkGIOb53EWcHUfHHe1Nb7dOFlnHA7pste0jm3PDUzLFS9n7Pz3XTg2aH_-JedcIrtXw4BYjNtCD_WleivUIyK_LIIHwywZ4S_bWge_hk7yRWHPTE_kJg7_LhTJop6sZgXjuu2la3si2yW2Gw6tVLtKM-RuN9CiIThF0aH-D21bjrdYGFWMazsCXiMCQUvYg1hfrBC5KAzcc-5QojtYJNJDeKUegYvlBnfuAzKXy5Lmj5iv5ARTsFbBDH6Q"/>
+                      </div>
+                      <div>
+                        <div class="font-bold text-primary group-hover:text-primary-container">Public Address System</div>
+                        <div class="text-[11px] font-medium text-on-surface-variant">ID: PAS-992</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-5"><span class="bg-surface-container-low px-3 py-1 rounded text-xs font-bold text-on-secondary-container">Electronics</span></td>
+                  <td class="px-6 py-5"><div class="text-sm font-bold text-primary">01 / 01</div><div class="text-[10px] text-on-surface-variant">Available</div></td>
+                  <td class="px-6 py-5"><div class="flex items-center gap-1.5 text-blue-700"><span class="w-2 h-2 rounded-full bg-blue-600"></span><span class="text-xs font-bold">Maintenance</span></div></td>
+                  <td class="px-6 py-5 text-right"><div class="flex justify-end gap-2"><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span></button><button class="p-2 hover:bg-surface-container rounded-md transition-colors"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span></button></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="bg-surface-container-low px-6 py-4 flex items-center justify-between">
+              <span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Showing 1-4 of 1,284 assets</span>
+              <div class="flex gap-2">
+                <button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest text-primary shadow-sm hover:bg-primary hover:text-on-primary transition-all">1</button>
+                <button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest text-on-surface-variant shadow-sm hover:bg-primary hover:text-on-primary transition-all">2</button>
+                <button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest text-on-surface-variant shadow-sm hover:bg-primary hover:text-on-primary transition-all">3</button>
+              </div>
+            </div>
+          </div>
+
+    <!-- Add Equipment Modal -->
+<div
+    id="addEquipmentModal"
+    class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-300"
+>
+    <div
+        id="addEquipmentModalBody"
+        class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+    ></div>
+</div>
+
+  </main>
+
+  <!-- ★ External JS -->
+  <script type="module" src="officialinventory.js"></script>
+<script type="module" src="bottomleftprofile.js"></script>
+</body>
+</html>

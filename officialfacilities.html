@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibulan Poblacion | Official Community Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#dee8ff",
+                    "surface-bright": "#f9f9ff",
+                    "inverse-primary": "#a7c8ff",
+                    "surface-tint": "#3a5f94",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#d5e3fc",
+                    "outline": "#737780",
+                    "on-primary-container": "#799dd6",
+                    "inverse-surface": "#263143",
+                    "background": "#f9f9ff",
+                    "tertiary-container": "#592300",
+                    "primary-container": "#003366",
+                    "surface-dim": "#cfdaf2",
+                    "surface": "#f9f9ff",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "tertiary": "#381300",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c6d1",
+                    "on-tertiary-container": "#d8885c",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "surface-container": "#e7eeff",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#515f74",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdbca",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-primary-fixed-variant": "#1f477b",
+                    "on-background": "#111c2d",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-surface": "#111c2d",
+                    "inverse-on-surface": "#ecf1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "primary-fixed": "#d5e3ff",
+                    "on-tertiary-fixed": "#341100",
+                    "on-tertiary-fixed-variant": "#723610",
+                    "on-surface-variant": "#43474f",
+                    "on-secondary-container": "#57657a",
+                    "primary": "#001e40",
+                    "surface-variant": "#d8e3fb",
+                    "surface-container-low": "#f0f3ff",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #001e40 0%, #003366 100%);
+        }
+        .glass-header {
+            background: rgba(249, 249, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+<div class="flex items-center space-x-8">
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden lg:block">
+</div>
+
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+<a href="officialprofile.html">
+    <img alt="Administrator Profile" data-alt="professional portrait of a middle-aged male administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+</a>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="dashboardofficial.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>User Profiles</span>
+</a>
+<a class="flex items-center space-x-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="officialfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialinventory.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Reservations</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+<span class="material-symbols-outlined" data-icon="event_available">analytics</span>
+<span>Events</span>
+</a>
+<!--
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Logs</span>
+</a>
+-->
+</nav>
+</div>
+</div>
+<!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-1 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="ml-64 mb-5 min-h-screen">
+<div class="backdrop-blur-sm px-8 py-2 text-[15px] font-bold uppercase tracking-[0.2em] text-on-surface-variant border-b border-outline-variant/10">
+      Navigation / Facilities
+</div>
+<!-- Header -->
+<div class="p-8 max-w-7xl mx-auto space-y-12">
+    <div class="max-w-7xl  mb-10">
+        
+        <h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">Community Facilities</h2>
+        <p class="text-on-surface-variant text-lg leading-relaxed">
+          Infrastructure designed for the citizens of Sibulan. Our public spaces are engineered to support civic engagement, wellness, and local growth through intentional architectural design.
+        </p>
+        
+    </div>
+</div>
+<!-- FACILIES INFO-->
+<section class="max-w-7xl mx-auto space-y-12 px-8">
+<div
+    id="facilitiesContainer"
+    class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+</div>
+</section>
+<!-- Edit Modal -->
+<div id="editModal"
+class="hidden fixed inset-0 bg-black/50 flex justify-center items-center">
+
+    <div class="bg-white p-6 rounded w-[500px]">
+
+        <h2 class="text-2xl mb-4">
+            Edit Facility
+        </h2>
+
+        <input
+            type="hidden"
+            id="facilityName">
+
+        <label>Description</label>
+
+        <textarea
+            id="editDescription"
+            class="border p-2 w-full mb-4">
+        </textarea>
+
+        <label>Capacity</label>
+
+        <input
+            type="number"
+            id="editCapacity"
+            class="border p-2 w-full mb-4">
+
+        <label>Status</label>
+
+        <select
+            id="editStatus"
+            class="border p-2 w-full mb-4">
+
+            <option>Available</option>
+            <option>Reserved</option>
+            <option>Under Maintenance</option>
+
+        </select>
+
+<label>Facility Image</label>
+
+<input
+    type="file"
+    id="editImage"
+    accept="image/*"
+    class="border p-2 w-full mb-4">
+
+        <div class="flex gap-3">
+
+            <button
+                onclick="saveFacility()"
+                class="bg-green-600 text-white px-4 py-2 rounded">
+
+                Save
+
+            </button>
+
+            <button
+                onclick="closeModal()"
+                class="bg-red-600 text-white px-4 py-2 rounded">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</main>
+
+
+
+<script type="module" src="bottomleftprofile.js"></script>
+<script type="module" src="officialfacilities.js"></script>
+</body></html>

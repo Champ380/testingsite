@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibulan Poblacion Portal - Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb690",
+                    "inverse-surface": "#263143",
+                    "outline-variant": "#c3c6d1",
+                    "on-tertiary-fixed": "#341100",
+                    "on-surface": "#111c2d",
+                    "error": "#ba1a1a",
+                    "secondary": "#515f74",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#723610",
+                    "on-primary-container": "#799dd6",
+                    "surface-tint": "#3a5f94",
+                    "surface-container": "#e7eeff",
+                    "on-error": "#ffffff",
+                    "on-background": "#111c2d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "primary": "#001e40",
+                    "inverse-on-surface": "#ecf1ff",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "on-secondary-container": "#57657a",
+                    "tertiary": "#381300",
+                    "surface-container-low": "#f0f3ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "surface-dim": "#cfdaf2",
+                    "primary-fixed": "#d5e3ff",
+                    "inverse-primary": "#a7c8ff",
+                    "on-tertiary-container": "#d8885c",
+                    "tertiary-container": "#592300",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#003366",
+                    "on-surface-variant": "#43474f",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "surface-bright": "#f9f9ff",
+                    "outline": "#737780",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "surface-variant": "#d8e3fb",
+                    "surface": "#f9f9ff",
+                    "secondary-container": "#d5e3fc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-on-surface selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+<div class="flex items-center space-x-8">
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden lg:block">
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+<a href="officialprofile.html">
+    <img alt="Administrator Profile" data-alt="professional portrait of a middle-aged male administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+</a>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 bg-white dark:bg-slate-900 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="dashboardofficial.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>User Profiles</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialinventory.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Reservations</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+<span class="material-symbols-outlined" data-icon="event_available">analytics</span>
+<span>Events</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Logs</span>
+</a>
+</nav>
+<!-- BOTTOM SIDEBAR -->
+ <div
+    class="relative px-3 py-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+    <div class="flex items-center justify-between">
+
+        <!-- Left Side -->
+        <a
+            
+            class="flex items-center gap-3 min-w-0 flex-1">
+
+            <!-- Avatar -->
+            <div
+                class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+                <img
+                    id="user_avatar"
+                    src=""
+                    alt="Profile Avatar"
+                    class="w-full h-full object-cover hidden">
+
+                <span id="user_initial">U</span>
+
+            </div>
+
+            <!-- User Info -->
+            <div class="min-w-0">
+
+                <h2
+                    id="user_name"
+                    class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                    Loading...
+                </h2>
+
+                <p
+                    id="user_role"
+                    class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Resident
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- Menu Button -->
+        <button
+            id="profile_menu_btn"
+            class="p-1 rounded-lg hover:bg-slate-300/30 dark:hover:bg-slate-700">
+
+            <span class="material-symbols-outlined">
+                more_vert
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- Dropdown -->
+    <div
+        id="profile_dropdown"
+        class="hidden absolute bottom-full left-0 mb-2 w-full bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-hidden z-50">
+
+        <a
+            href="officialprofile.html"
+            class="flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700">
+
+            <span class="material-symbols-outlined">
+                person
+            </span>
+
+            Profile
+
+        </a>
+
+<button
+    id="themeToggle"
+    class="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700">
+
+    <span
+        id="themeIcon"
+        class="material-symbols-outlined">
+        dark_mode
+    </span>
+
+    <span id="themeText">
+        Dark Mode
+    </span>
+
+</button>
+
+        <button
+            id="logout_btn"
+            class="w-full flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container/20">
+
+            <span class="material-symbols-outlined">
+                logout
+            </span>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- Institutional Breadcrumb -->
+<div class="backdrop-blur-sm pl-4 px-8 py-2 text-[15px] font-bold uppercase tracking-[0.2em] text-on-surface-variant border-b border-outline-variant/10">
+      Navigation / Dashboard
+</div>
+
+<!-- Content Area -->
+<div class="p-4 max-w-7xl mx-auto ml-0 space-y-5">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div class="">
+<h1 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">Barangay Operations Dashboard</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">Monitor residents, facilities, reservations, inventory, and community activities.</p>
+</div>
+</div>
+<!-- PART 1 -->
+<section>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-6">
+
+    <!-- Residents -->
+    <div class="bg-blue-50 dark:bg-blue-950/30 border-l-4 border-blue-600 rounded-xl p-5 shadow-sm ">
+        <p class="text-xs uppercase font-bold text-slate-500 text-center">
+            Residents
+        </p>
+<h2 id="resident_count" class="text-3xl font-black mt-2 text-center">0</h2>
+    </div>
+
+    <!-- Pending -->
+    <div class="bg-yellow-50 dark:bg-yellow-950/30 border-l-4 border-yellow-500 rounded-xl p-5 shadow-sm">
+        <p class="text-xs uppercase font-bold text-slate-500 text-center">
+            Pending Users
+        </p>
+<h2 id="pending_count" class="text-3xl font-black mt-2 text-center">0</h2>
+    </div>
+
+    <!-- Facilities -->
+    <div class="bg-green-50 dark:bg-green-950/30 border-l-4 border-green-600 rounded-xl p-5 shadow-sm">
+        <p class="text-xs uppercase font-bold text-slate-500 text-center">
+            Available Facilities
+        </p>
+<h2 id="facility_status" class="text-3xl font-black mt-2 text-center">0 Active</h2>
+    </div>
+
+    <!-- Reservations -->
+    <div class="bg-purple-50  dark:bg-purple-950/30 border-l-4 border-purple-600 rounded-xl p-5 shadow-sm">
+        <p class="text-xs uppercase font-bold text-slate-500 text-center">
+            Reservations
+        </p>
+<h2 id="booking_count" class="text-3xl font-black mt-2 text-center">0</h2>
+    </div>
+
+    <!-- Inventory -->
+    <div class="bg-orange-50 dark:bg-orange-950/30 border-l-4 border-orange-600 rounded-xl p-5 shadow-sm">
+        <p class="text-xs uppercase font-bold text-slate-500 text-center">
+            Inventory Items
+        </p>
+<h2 id="inventory_count" class="text-3xl font-black mt-2 text-center">0 / 0</h2>
+    </div>
+
+    <!-- Events -->
+    <div class="bg-rose-50 dark:bg-rose-950/30 border-l-4 border-rose-600 rounded-xl p-5 shadow-sm">
+        <p class="text-xs uppercase font-bold text-slate-500 text-center">
+            Events
+        </p>
+<h2 id="event_count" class="text-3xl font-black mt-2 text-center">0</h2>
+    </div>
+
+</div>
+</section>
+
+<!-- PART 2 -->
+<section class="lg:col-span-8 space-y-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm">
+    <h3 class="font-bold mb-4">
+        Resident Registrations
+    </h3>
+
+    <div class="h-80">
+        <canvas id="residentChart"></canvas>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Status Chart -->
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm">
+        <h3 class="font-bold mb-4">
+            Reservation Status
+        </h3>
+
+        <div class="h-80">
+            <canvas id="bookingStatusChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Monthly Trend -->
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm">
+        <h3 class="font-bold mb-4">
+            Monthly Reservations
+        </h3>
+
+        <div class="h-80">
+            <canvas id="bookingTrendChart"></canvas>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- PART 3 -->
+
+<section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Resident Profiling -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
+
+        <h3 class="font-bold text-lg mb-4">
+            Resident Profiling
+        </h3>
+
+        <div class="grid grid-cols-2 gap-4">
+
+            <div class="bg-green-50 dark:bg-green-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Approved
+                </p>
+                <h4 id="approved_residents" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-yellow-50 dark:bg-yellow-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Pending
+                </p>
+                <h4 id="pending_residents" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-red-50 dark:bg-red-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Rejected
+                </p>
+                <h4 id="rejected_residents" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Total Residents
+                </p>
+                <h4 id="total_residents" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Facility Reservation -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
+
+        <h3 class="font-bold text-lg mb-4">
+            Facility Reservations
+        </h3>
+
+        <div class="grid grid-cols-2 gap-4">
+
+            <div class="bg-green-50 dark:bg-green-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Approved
+                </p>
+                <h4 id="approved_bookings" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-yellow-50 dark:bg-yellow-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Pending
+                </p>
+                <h4 id="pending_bookings" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-red-50 dark:bg-red-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Declined
+                </p>
+                <h4 id="declined_bookings" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Today's Reservation
+                </p>
+                <h4 id="today_bookings" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Inventory Management -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
+
+        <h3 class="font-bold text-lg mb-4">
+            Inventory Management
+        </h3>
+
+        <div class="grid grid-cols-2 gap-4">
+
+            <div class="bg-green-50 dark:bg-green-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Available
+                </p>
+                <h4 id="available_assets" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-red-50 dark:bg-red-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Low Stock
+                </p>
+                <h4 id="low_stock_assets" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-orange-50 dark:bg-orange-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Borrowed
+                </p>
+                <h4 id="borrowed_assets" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-950/30 p-4 rounded-lg">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Total Assets
+                </p>
+                <h4 id="total_assets" class="text-2xl font-bold">
+                    0
+                </h4>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PART 4-->
+
+<section>
+<div class="grid grid-cols-1 lg:grid-cols-8 gap-6">
+
+    <!-- Recent Activities -->
+    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
+
+        <h3 class="font-bold text-lg mb-4">
+            Recent Activities
+        </h3>
+
+        <div class="space-y-4" id="recentActivities">
+
+    <div class="text-slate-500">
+        Loading activities...
+    </div>
+
+</div>
+
+    </div>
+
+    <!-- System Alerts -->
+    <div class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
+
+        <h3 class="font-bold text-lg mb-4">
+            System Alerts
+        </h3>
+
+        <div class="space-y-3">
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-yellow-50 dark:bg-yellow-950/30">
+                <span>Pending Registrations</span>
+                <span id="alert_pending_users" class="font-bold text-yellow-700">
+                    0
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-red-50 dark:bg-red-950/30">
+                <span>Low Stock Assets</span>
+                <span id="alert_low_stock" class="font-bold text-red-700">
+                    0
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-orange-50 dark:bg-orange-950/30">
+                <span>Facilities Under Maintenance</span>
+                <span id="alert_maintenance" class="font-bold text-orange-700">
+                    0
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+                <span>Today's Reservations</span>
+                <span id="alert_today_bookings" class="font-bold text-blue-700">
+                    0
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</div>
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="darktheme.js"></script>
+<script type="module" src="bottomleftprofile.js"></script>
+<script type="module" src="dashboardofficialrow1.js"></script>
+<script type="module" src="dashboardofficialrow2.js"></script>
+<script type="module" src="dashboardofficialrow3.js"></script>
+<script type="module" src="dashboardofficialrow4.js"></script>
+</body>
+</html>

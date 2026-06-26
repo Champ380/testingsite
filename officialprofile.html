@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Profile | Civic Horizon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#003366",
+                        "surface-variant": "#d8e3fb",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "outline": "#737780",
+                        "surface-tint": "#3a5f94",
+                        "secondary-container": "#d5e3fc",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "outline-variant": "#c3c6d1",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "error-container": "#ffdad6",
+                        "on-background": "#111c2d",
+                        "on-primary-container": "#799dd6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "on-tertiary-fixed-variant": "#723610",
+                        "inverse-primary": "#a7c8ff",
+                        "surface-container": "#e7eeff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary-container": "#592300",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#515f74",
+                        "on-tertiary-container": "#d8885c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "error": "#ba1a1a",
+                        "primary": "#001e40",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface": "#111c2d",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-surface-variant": "#43474f",
+                        "inverse-surface": "#263143",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-dim": "#cfdaf2",
+                        "surface": "#f9f9ff",
+                        "tertiary": "#381300",
+                        "on-primary-fixed": "#001b3c",
+                        "on-secondary-container": "#57657a",
+                        "on-primary-fixed-variant": "#1f477b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift {
+            transition: background-color 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+<div class="flex items-center space-x-8">
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden lg:block">
+</div>
+
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+<a href="officialprofile.html">
+    <img alt="Administrator Profile" data-alt="professional portrait of a middle-aged male administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+</a>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="dashboardofficial.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>User Profiles</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialinventory.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Reservations</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+<span class="material-symbols-outlined" data-icon="event_available">analytics</span>
+<span>Events</span>
+</a>
+
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Logs</span>
+</a>
+
+</nav>
+</div>
+</div>
+<!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-1 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 min-h-screen">
+<!-- Institutional Breadcrumb -->
+<div class="h-10 bg-surface-container-highest/40 backdrop-blur-sm flex items-center px-8 text-[11px] font-label font-medium uppercase tracking-widest text-on-surface-variant">
+            Portal <span class="mx-2">/</span> Administrative Services <span class="mx-2">/</span> <span class="text-primary font-bold">Admin Profile</span>
+</div>
+<div class="max-w-6xl mx-auto p-12">
+<!-- Header Section -->
+<div class="mb-12 flex justify-between items-end">
+<div class="max-w-2xl">
+<h1 class="text-5xl font-headline font-extrabold text-primary tracking-tighter mb-2">Admin Profile</h1>
+<p class="text-lg text-on-surface-variant">Manage your institutional credentials, security parameters, and administrative privileges.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-surface-container-low text-on-secondary-container font-semibold rounded-lg hover:bg-surface-container transition-colors border border-outline-variant/10">Cancel</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary-container transition-colors">Save Changes</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Avatar Management Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="bg-surface-container-low p-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">photo_camera</span>
+                            Identity Verification
+                        </h3>
+</div>
+<div class="p-8 flex flex-col items-center text-center">
+<div class="relative group">
+<img alt="Profile" class="w-32 h-32 rounded-full object-cover ring-4 ring-surface-container-high transition-transform group-hover:scale-105" data-alt="close-up studio portrait of a professional male administrator with warm lighting and a confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCliSW4e3MfmSV3EVsYooM1h0bH1edQxWsD9AK5BJ1-BnhzOT57B9TO_hTeTOOpadgEN7nrn93KMWbAP_7CQiQH1pSabkmwbN8FQPxWYuQgSupC0n4kk_hBeNLxVm__hwjxw0GP_3X3jTS62Z_BOALAEZOhOtzVw1D7alWGyPkK3QgumZLh2oGOdFK61WGdBf1b37dclecpKbUOW_7srqupFxhZF7EJ0pAdCkzvfapevyznvy7gQ2QaymU_jG173i97nOzA4Z3GGeg"/>
+<button class="absolute bottom-0 right-0 p-2 bg-primary text-white rounded-full shadow-lg hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<h4 class="mt-4 font-bold text-xl text-on-surface">J. Dela Cruz</h4>
+<p class="text-sm text-on-surface-variant mb-6">Chief Auditor • ID: #SH-9021</p>
+<div class="w-full space-y-2">
+<button class="w-full py-2 bg-surface-container text-primary text-sm font-semibold rounded hover:bg-surface-container-high transition-colors">Update Photo</button>
+<button class="w-full py-2 text-error text-sm font-semibold hover:bg-error-container/20 rounded transition-colors">Remove Media</button>
+</div>
+</div>
+</div>
+<!-- Personal Information Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="bg-surface-container-low p-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">badge</span>
+                            Personal Information
+                        </h3>
+</div>
+<div class="p-8">
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-1">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant">Full Legal Name</label>
+<input class="w-full bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 transition-all px-0 py-2 font-medium text-on-surface" type="text" value="Juan Dela Cruz"/>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant">Employee Designation ID</label>
+<input class="w-full bg-surface-container-low/50 border-b-2 border-transparent px-0 py-2 font-medium text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="EMP-2024-0081"/>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant">Institutional Email</label>
+<input class="w-full bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 transition-all px-0 py-2 font-medium text-on-surface" type="email" value="j.delacruz@sibulan.gov.ph"/>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant">Department</label>
+<input class="w-full bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 transition-all px-0 py-2 font-medium text-on-surface" type="text" value="Information Technology"/>
+</div>
+<div class="col-span-2 space-y-1">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant">Primary Contact Number</label>
+<input class="w-full bg-surface-container-low border-b-2 border-transparent focus:border-primary focus:ring-0 transition-all px-0 py-2 font-medium text-on-surface" type="tel" value="+63 917 123 4567"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Account Security Card -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="bg-surface-container-low p-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">security</span>
+                            Account Security
+                        </h3>
+</div>
+<div class="p-8 space-y-8">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-bold text-on-surface">Two-Factor Authentication</h4>
+<p class="text-sm text-on-surface-variant">Requires a secure token for every login attempt.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/10">
+<div>
+<h4 class="font-bold text-on-surface">Institutional Password</h4>
+<p class="text-sm text-on-surface-variant">Last updated 45 days ago.</p>
+</div>
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container font-semibold rounded-lg hover:bg-surface-container transition-colors">Change Password</button>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<div class="text-sm">
+<span class="font-bold text-on-surface">Last login detected:</span>
+<span class="text-on-surface-variant">October 24, 2024 at 09:12 AM from 192.168.1.45 (Current Session)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Roles & Permissions Card -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="bg-surface-container-low p-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                            Roles &amp; Permissions
+                        </h3>
+</div>
+<div class="p-8">
+<div class="mb-6">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Assigned Administrative Role</label>
+<div class="inline-flex items-center gap-2 bg-primary-container/10 px-4 py-1.5 rounded-full border border-primary-container/20">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-bold text-primary tracking-tight">Chief Auditor</span>
+</div>
+</div>
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-on-surface-variant mb-4 block">Active Privilege Clusters</label>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface hover:bg-surface-container-low transition-colors rounded border border-outline-variant/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">groups</span>
+<span class="text-sm font-medium text-on-surface">Manage Residents</span>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface hover:bg-surface-container-low transition-colors rounded border border-outline-variant/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">apartment</span>
+<span class="text-sm font-medium text-on-surface">Manage Facilities</span>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface hover:bg-surface-container-low transition-colors rounded border border-outline-variant/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">data_exploration</span>
+<span class="text-sm font-medium text-on-surface">View Audit Logs</span>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer for Mobile View Only (Constraint-based) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container p-4 flex justify-between items-center border-t border-outline-variant/20 z-50">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+
+<script type="module" src="bottomleftprofile.js"></script>
+</body></html>

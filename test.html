@@ -1,0 +1,1061 @@
+import { supabase } from "./supabase.js";
+
+async function loadResidentCount() {
+
+    const { count, error } = await supabase
+        .from("users")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "approved")
+        .eq("role", "resident");
+
+    if (error) {
+        console.error("Error fetching resident count:", error);
+        return;
+    }
+
+    document.getElementById("residentCount").textContent =
+        count.toLocaleString();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadResidentCount();
+});
+
+async function loadPendingResidentsCount() {
+
+    const { count, error } = await supabase
+        .from("temp_users")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "pending");
+
+    if (error) {
+        console.error("Error fetching pending residents count:", error);
+        return;
+    }
+
+    document.getElementById("pendingResidentsCount").textContent = count;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadPendingResidentsCount();
+});
+
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+const USERS_PER_PAGE = 10;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function buildFullName(u) {
+  return [u.first_name, u.middle_initial ? u.middle_initial + "." : "", u.last_name, u.suffix ?? ""]
+    .filter(Boolean).join(" ").trim();
+}
+
+function buildInitials(u) {
+  return `${u.first_name?.[0] ?? ""}${u.last_name?.[0] ?? ""}`;
+}
+
+function formatDate(d) {
+  if (!d) return "—";
+  return new Date(d).toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" });
+}
+
+function infoRow(label, value) {
+  return `
+    <div class="flex flex-col gap-0.5">
+      <span class="font-label text-[10px] font-black uppercase tracking-widest text-on-surface-variant">${label}</span>
+      <span class="font-body text-sm font-semibold text-on-surface">${value || "—"}</span>
+    </div>`;
+}
+
+function getPublicUrl(bucket, path) {
+  if (!path) return null;
+  const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+  return data?.publicUrl ?? null;
+}
+
+/* ============================================================
+   PHOTO CARD  — returns a DOM element (no inline handlers)
+   ============================================================ */
+function photoCard(url, label) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "flex flex-col items-center gap-2";
+
+  const placeholder = document.createElement("div");
+  placeholder.className = "w-full h-40 rounded-xl border-2 border-dashed border-outline-variant/40 bg-surface-container flex flex-col items-center justify-center gap-1";
+  placeholder.innerHTML =
+    '<span class="material-symbols-outlined text-4xl text-on-surface-variant/40">image_not_supported</span>' +
+    '<span class="text-[10px] text-on-surface-variant/40 font-label">No image</span>';
+
+  if (url) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "block w-full cursor-zoom-in";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = label;
+    img.className = "w-full h-40 object-cover rounded-xl border border-outline-variant/20 shadow-sm hover:opacity-90 transition-opacity";
+    img.addEventListener("error", () => link.replaceWith(placeholder));
+
+    link.appendChild(img);
+    wrapper.appendChild(link);
+  } else {
+    wrapper.appendChild(placeholder);
+  }
+
+  const caption = document.createElement("span");
+  caption.className = "font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant";
+  caption.textContent = label;
+  wrapper.appendChild(caption);
+
+  return wrapper;
+}
+
+/* ============================================================
+   PENDING MODAL
+   ============================================================ */
+const pendingModal     = document.getElementById("pendingModal");
+const pendingModalBody = document.getElementById("pendingModalBody");
+const closePendingBtn  = document.getElementById("closePendingModal");
+
+closePendingBtn?.addEventListener("click", closePendingModal);
+pendingModal?.addEventListener("click", e => { if (e.target === pendingModal) closePendingModal(); });
+
+function closePendingModal() {
+  pendingModal.classList.add("opacity-0", "pointer-events-none");
+  pendingModal.classList.remove("opacity-100");
+}
+
+function openPendingModal(user) {
+  const fullName = buildFullName(user);
+  const frontUrl = getPublicUrl("pending-valid-ids", user.valid_id_front_path);
+  const backUrl  = getPublicUrl("pending-valid-ids", user.valid_id_back_path);
+
+  pendingModalBody.innerHTML = `
+
+    <!-- HEADER -->
+    <div class="flex items-center space-x-4 mb-8">
+      <div class="w-14 h-14 rounded-xl bg-amber-100 flex items-center justify-center text-amber-800 font-black text-xl">
+        ${buildInitials(user)}
+      </div>
+      <div>
+        <h3 class="text-2xl font-headline font-extrabold text-primary">${fullName}</h3>
+        <p class="text-sm text-on-surface-variant font-label">${user.email}</p>
+      </div>
+      <span class="ml-auto inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span>
+        Pending Review
+      </span>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="mb-6">
+      <p class="font-label text-[11px] font-black uppercase tracking-widest text-on-surface-variant mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">person</span> Personal Information
+      </p>
+      <div class="bg-surface-container-low rounded-xl p-5 grid grid-cols-2 gap-x-6 gap-y-4">
+        ${infoRow("First Name", user.first_name)}
+        ${infoRow("Middle Initial", user.middle_initial)}
+        ${infoRow("Last Name", user.last_name)}
+        ${infoRow("Suffix", user.suffix)}
+        ${infoRow("Date of Birth", formatDate(user.date_of_birth))}
+        ${infoRow("Gender", user.gender)}
+      </div>
+    </div>
+
+    <!-- Contact & Address -->
+    <div class="mb-6">
+      <p class="font-label text-[11px] font-black uppercase tracking-widest text-on-surface-variant mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">contact_phone</span> Contact & Address
+      </p>
+      <div class="bg-surface-container-low rounded-xl p-5 grid grid-cols-2 gap-x-6 gap-y-4">
+        ${infoRow("Email", user.email)}
+        ${infoRow("Phone Number", user.contact_number)}
+        ${infoRow("House / Street", user.street)}
+        ${infoRow("Purok / Zone", user.purok)}
+        ${infoRow("Barangay", "Poblacion")}
+        ${infoRow("City / Municipality", "Sibulan")}
+        ${infoRow("Province", "Negros Oriental")}
+        ${infoRow("ZIP Code", "6201")}
+      </div>
+    </div>
+
+    <!-- Submitted Photos — grid injected via DOM below -->
+    <div class="mb-8">
+      <p class="font-label text-[11px] font-black uppercase tracking-widest text-on-surface-variant mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">photo_library</span> Submitted Photos
+      </p>
+      <div id="pendingPhotoGrid" class="grid grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/20">
+      <button
+        id="rejectUserBtn"
+        data-id="${user.id}"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-error/30 text-error font-label font-semibold hover:bg-error-container/20 transition-all"
+      >
+        <span class="material-symbols-outlined text-lg">cancel</span>
+        Reject
+      </button>
+      <button
+        id="approveUserBtn"
+        data-id="${user.id}"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-label font-semibold hover:bg-emerald-700 transition-all"
+      >
+        <span class="material-symbols-outlined text-lg">check_circle</span>
+        Approve
+      </button>
+    </div>
+  `;
+
+  /* Inject photo cards into the placeholder grid */
+  const photoGrid = document.getElementById("pendingPhotoGrid");
+  if (photoGrid) {
+    photoGrid.appendChild(photoCard(frontUrl, "Valid ID — Front"));
+    photoGrid.appendChild(photoCard(backUrl,  "Valid ID — Back"));
+  }
+
+  /* Approve */
+document.getElementById("approveUserBtn")?.addEventListener("click", async () => {
+
+    const btn = document.getElementById("approveUserBtn");
+
+    btn.disabled = true;
+
+    btn.innerHTML = `
+        <span class="material-symbols-outlined text-lg animate-spin">
+            progress_activity
+        </span>
+        Approving...
+    `;
+
+    try {
+
+        const { data, error } =
+            await supabase.functions.invoke(
+                "approve-resident",
+                {
+                    body: {
+                        email: user.email
+                    }
+                }
+            );
+
+        console.log("DATA:", data);
+        console.log("ERROR:", error);
+
+        if (error) {
+            throw error;
+        }
+
+        btn.innerHTML = `
+            <span class="material-symbols-outlined text-lg">
+                mark_email_read
+            </span>
+            Invite Sent!
+        `;
+
+        btn.className = btn.className.replace(
+            "bg-emerald-600 hover:bg-emerald-700",
+            "bg-primary cursor-default"
+        );
+
+        setTimeout(() => {
+    closePendingModal();
+
+    pendingTable.loadUsers();
+    approvedTable.loadUsers();
+
+    loadPendingResidentsCount();
+    loadResidentCount();
+
+}, 1500);
+
+    } catch (err) {
+
+        console.error("FUNCTION ERROR:", err);
+
+        let response = null;
+
+        try {
+            response = await err.context?.json?.();
+        } catch (_) {}
+
+        console.error("FUNCTION RESPONSE:", response);
+
+        alert(
+            response?.error ||
+            err?.message ||
+            "Failed to approve resident."
+        );
+
+        btn.disabled = false;
+
+        btn.innerHTML = `
+            <span class="material-symbols-outlined text-lg">
+                check_circle
+            </span>
+            Approve
+        `;
+
+        return;
+    }
+
+});
+
+  /* Reject — no function yet */
+  document.getElementById("rejectUserBtn")?.addEventListener("click", () => {
+    /* intentionally empty — wired up later */
+  });
+
+  pendingModal.classList.remove("opacity-0", "pointer-events-none");
+  pendingModal.classList.add("opacity-100");
+}
+
+/* ============================================================
+   APPROVED MODAL
+   ============================================================ */
+const approvedModal     = document.getElementById("approvedModal");
+const approvedModalBody = document.getElementById("approvedModalBody");
+const closeApprovedBtn  = document.getElementById("closeApprovedModal");
+
+closeApprovedBtn?.addEventListener("click", closeApprovedModal);
+approvedModal?.addEventListener("click", e => { if (e.target === approvedModal) closeApprovedModal(); });
+
+function closeApprovedModal() {
+  approvedModal.classList.add("opacity-0", "pointer-events-none");
+  approvedModal.classList.remove("opacity-100");
+}
+
+function openApprovedModal(user) {
+  const fullName        = buildFullName(user);
+  const profilePhotoUrl = getPublicUrl("verified-valid-ids", user.profile_photo);
+
+  approvedModalBody.innerHTML = `
+
+    <!-- HEADER -->
+    <div class="flex items-center space-x-4 mb-8">
+      <div class="w-14 h-14 rounded-xl overflow-hidden border border-outline-variant/20 bg-primary-fixed-dim/20 flex items-center justify-center text-primary font-black text-xl" id="approvedAvatarWrapper">
+      </div>
+      <div>
+        <h3 class="text-2xl font-headline font-extrabold text-primary">${fullName}</h3>
+        <p class="text-sm text-on-surface-variant font-label">${user.email}</p>
+      </div>
+      <span class="ml-auto inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+        Approved
+      </span>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="mb-6">
+      <p class="font-label text-[11px] font-black uppercase tracking-widest text-on-surface-variant mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">person</span> Personal Information
+      </p>
+      <div class="bg-surface-container-low rounded-xl p-5 grid grid-cols-2 gap-x-6 gap-y-4">
+        ${infoRow("First Name", user.first_name)}
+        ${infoRow("Middle Initial", user.middle_initial)}
+        ${infoRow("Last Name", user.last_name)}
+        ${infoRow("Suffix", user.suffix)}
+        ${infoRow("Date of Birth", formatDate(user.date_of_birth))}
+        ${infoRow("Gender", user.gender)}
+      </div>
+    </div>
+
+    <!-- Contact & Address -->
+    <div class="mb-6">
+      <p class="font-label text-[11px] font-black uppercase tracking-widest text-on-surface-variant mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">contact_phone</span> Contact & Address
+      </p>
+      <div class="bg-surface-container-low rounded-xl p-5 grid grid-cols-2 gap-x-6 gap-y-4">
+        ${infoRow("Email", user.email)}
+        ${infoRow("Phone Number", user.contact_number)}
+        ${infoRow("House / Street", user.street)}
+        ${infoRow("Purok / Zone", user.purok)}
+        ${infoRow("Barangay", "Poblacion")}
+        ${infoRow("City / Municipality", "Sibulan")}
+        ${infoRow("Province", "Negros Oriental")}
+        ${infoRow("ZIP Code", "6201")}
+      </div>
+    </div>
+
+    <!-- Registration Info -->
+    <div class="mb-2">
+      <p class="font-label text-[11px] font-black uppercase tracking-widest text-on-surface-variant mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">calendar_today</span> Registration Info
+      </p>
+      <div class="bg-surface-container-low rounded-xl p-5 grid grid-cols-2 gap-x-6 gap-y-4">
+        ${infoRow("Registered On", formatDate(user.created_at))}
+        ${infoRow("Status", "Approved")}
+      </div>
+    </div>
+  `;
+
+  /* Inject avatar via DOM to avoid onerror-in-template issues */
+  const avatarWrapper = document.getElementById("approvedAvatarWrapper");
+  if (avatarWrapper) {
+    if (profilePhotoUrl) {
+      const img = document.createElement("img");
+      img.src = profilePhotoUrl;
+      img.alt = fullName;
+      img.className = "w-full h-full object-cover";
+      img.addEventListener("error", () => {
+        img.remove();
+        avatarWrapper.textContent = buildInitials(user);
+      });
+      avatarWrapper.appendChild(img);
+    } else {
+      avatarWrapper.textContent = buildInitials(user);
+    }
+  }
+
+  approvedModal.classList.remove("opacity-0", "pointer-events-none");
+  approvedModal.classList.add("opacity-100");
+}
+
+/* ============================================================
+   TABLE FACTORY
+   ============================================================ */
+function createTableController({ status, tableName, tableBodyId, paginationInfoId, paginationContainerId, searchInputId, refreshBtnId }) {
+
+  const tableBody           = document.getElementById(tableBodyId);
+  const paginationInfo      = document.getElementById(paginationInfoId);
+  const paginationContainer = document.getElementById(paginationContainerId);
+  const searchInput         = document.getElementById(searchInputId);
+  const refreshBtn          = document.getElementById(refreshBtnId);
+
+  let currentPage = 1;
+  let totalUsers  = 0;
+  let searchQuery = "";
+
+  async function loadUsers(page = 1) {
+    currentPage = page;
+    const from = (page - 1) * USERS_PER_PAGE;
+    const to   = from + USERS_PER_PAGE - 1;
+
+    let query = supabase
+      .from(tableName)
+      .select("*", { count: "exact" })
+      .order("created_at", { ascending: false })
+      .range(from, to);
+
+    if (searchQuery.trim()) {
+      query = query.or(
+        `first_name.ilike.%${searchQuery}%,last_name.ilike.%${searchQuery}%,email.ilike.%${searchQuery}%`
+      );
+    }
+
+    const { data, error, count } = await query;
+
+    if (error) { console.error(`[${status}] Supabase error:`, error); return; }
+
+    totalUsers = count || 0;
+    tableBody.innerHTML = "";
+
+    if (data.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="5" class="py-16 text-center text-on-surface-variant font-label text-sm">
+            No ${status} users found.
+          </td>
+        </tr>`;
+      paginationInfo.innerHTML = `Showing <span class="font-bold text-on-surface">0</span> of 0 residents`;
+      paginationContainer.innerHTML = "";
+      return;
+    }
+
+    data.forEach(user => {
+      const fullName = buildFullName(user);
+      const initials = buildInitials(user);
+
+      const statusHTML = status === "pending"
+        ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><span class="w-1 h-1 rounded-full bg-amber-800 mr-1.5"></span>Pending</span>`
+        : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><span class="w-1 h-1 rounded-full bg-emerald-800 mr-1.5"></span>Approved</span>`;
+
+      let actionsHTML = `
+        <button class="view-btn p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-all" data-id="${user.id}" title="View profile">
+          <span class="material-symbols-outlined text-lg">visibility</span>
+        </button>`;
+
+      if (status === "approved") {
+        actionsHTML += `
+        <button class="delete-btn p-2 text-on-surface-variant hover:text-error hover:bg-error-container/20 rounded-lg transition-all" data-id="${user.id}" title="Delete user">
+          <span class="material-symbols-outlined text-lg">delete</span>
+        </button>`;
+      }
+
+      const createdDate = new Date(user.created_at).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" });
+
+      const row = document.createElement("tr");
+      row.className = "hover:bg-surface-container/30 transition-colors group";
+      row.dataset.user   = JSON.stringify(user);
+      row.dataset.status = status;
+
+      row.innerHTML = `
+        <td class="py-4 px-6">
+          <div class="flex items-center space-x-4">
+            <div class="w-10 h-10 rounded-lg bg-primary-fixed-dim/20 flex items-center justify-center text-primary font-bold text-sm">${initials}</div>
+            <div>
+              <div class="font-headline font-bold text-on-surface">${fullName}</div>
+              <div class="text-xs text-on-surface-variant">${user.email}</div>
+            </div>
+          </div>
+        </td>
+        <td class="py-4 px-6 font-label text-sm text-on-surface-variant">${user.email}</td>
+        <td class="py-4 px-6">${statusHTML}</td>
+        <td class="py-4 px-6 font-label text-sm text-on-surface-variant">${createdDate}</td>
+        <td class="py-4 px-6 text-right">
+          <div class="flex items-center justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            ${actionsHTML}
+          </div>
+        </td>`;
+
+      row.querySelector(".view-btn")?.addEventListener("click", () => {
+        const userData = JSON.parse(row.dataset.user);
+        if (status === "pending") openPendingModal(userData);
+        else openApprovedModal(userData);
+      });
+
+      tableBody.appendChild(row);
+    });
+
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const totalPages = Math.ceil(totalUsers / USERS_PER_PAGE);
+    const start = (currentPage - 1) * USERS_PER_PAGE + 1;
+    const end   = Math.min(currentPage * USERS_PER_PAGE, totalUsers);
+
+    paginationInfo.innerHTML = `Showing <span class="font-bold text-on-surface">${start} - ${end}</span> of ${totalUsers} residents`;
+    paginationContainer.innerHTML = "";
+
+    paginationContainer.innerHTML += `
+      <button class="prev-btn p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/20 text-on-surface-variant ${currentPage === 1 ? "opacity-30 pointer-events-none" : ""}">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>`;
+
+    for (let i = 1; i <= totalPages; i++) {
+      paginationContainer.innerHTML += `
+        <button class="page-btn w-10 h-10 rounded-lg font-bold text-sm ${currentPage === i ? "bg-primary text-on-primary" : "bg-surface-container-lowest text-on-surface hover:bg-surface-container"}" data-page="${i}">${i}</button>`;
+    }
+
+    paginationContainer.innerHTML += `
+      <button class="next-btn p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/20 text-on-surface-variant ${currentPage === totalPages ? "opacity-30 pointer-events-none" : ""}">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>`;
+
+    paginationContainer.querySelectorAll(".page-btn").forEach(btn => {
+      btn.addEventListener("click", () => loadUsers(Number(btn.dataset.page)));
+    });
+    paginationContainer.querySelector(".prev-btn")?.addEventListener("click", () => { if (currentPage > 1) loadUsers(currentPage - 1); });
+    paginationContainer.querySelector(".next-btn")?.addEventListener("click", () => { if (currentPage < totalPages) loadUsers(currentPage + 1); });
+  }
+
+  let debounceTimer;
+  searchInput?.addEventListener("input", e => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => { searchQuery = e.target.value; loadUsers(1); }, 350);
+  });
+
+  refreshBtn?.addEventListener("click", () => { searchInput.value = ""; searchQuery = ""; loadUsers(1); });
+
+  return { loadUsers };
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+const pendingTable = createTableController({
+  status:                "pending",
+  tableName:             "temp_users",
+  tableBodyId:           "pendingTableBody",
+  paginationInfoId:      "pendingPaginationInfo",
+  paginationContainerId: "pendingPaginationContainer",
+  searchInputId:         "pendingSearchInput",
+  refreshBtnId:          "pendingRefreshBtn",
+});
+
+const approvedTable = createTableController({
+  status:                "approved",
+  tableName:             "users",
+  tableBodyId:           "approvedTableBody",
+  paginationInfoId:      "approvedPaginationInfo",
+  paginationContainerId: "approvedPaginationContainer",
+  searchInputId:         "approvedSearchInput",
+  refreshBtnId:          "approvedRefreshBtn",
+});
+
+pendingTable.loadUsers();
+approvedTable.loadUsers();
+
+/* ============================================================
+   REALTIME
+   ============================================================ */
+supabase
+  .channel("users-realtime")
+  .on("postgres_changes", { event: "*", schema: "public", table: "temp_users" }, () => {
+    console.log("Realtime temp_users update");
+    pendingTable.loadUsers();
+  })
+  .on("postgres_changes", { event: "*", schema: "public", table: "users" }, () => {
+    console.log("Realtime users update");
+    approvedTable.loadUsers();
+  })
+  .subscribe();
+
+
+
+  <!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibulan Poblacion Portal - User Profiles Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#a7c8ff",
+          "tertiary": "#381300",
+          "error-container": "#ffdad6",
+          "background": "#f9f9ff",
+          "on-secondary-fixed": "#0d1c2e",
+          "tertiary-container": "#592300",
+          "on-background": "#111c2d",
+          "surface-bright": "#f9f9ff",
+          "on-error-container": "#93000a",
+          "primary": "#001e40",
+          "on-surface": "#111c2d",
+          "inverse-primary": "#a7c8ff",
+          "secondary-fixed-dim": "#b9c7df",
+          "primary-fixed": "#d5e3ff",
+          "on-secondary": "#ffffff",
+          "on-error": "#ffffff",
+          "on-primary-fixed-variant": "#1f477b",
+          "on-tertiary-fixed": "#341100",
+          "surface-container": "#e7eeff",
+          "on-tertiary": "#ffffff",
+          "on-secondary-container": "#57657a",
+          "inverse-on-surface": "#ecf1ff",
+          "surface-container-lowest": "#ffffff",
+          "tertiary-fixed": "#ffdbca",
+          "surface-tint": "#3a5f94",
+          "primary-container": "#003366",
+          "surface-variant": "#d8e3fb",
+          "on-primary-container": "#799dd6",
+          "tertiary-fixed-dim": "#ffb690",
+          "surface": "#f9f9ff",
+          "on-primary": "#ffffff",
+          "surface-container-low": "#f0f3ff",
+          "on-primary-fixed": "#001b3c",
+          "error": "#ba1a1a",
+          "outline-variant": "#c3c6d1",
+          "on-tertiary-container": "#d8885c",
+          "surface-container-high": "#dee8ff",
+          "surface-dim": "#cfdaf2",
+          "on-surface-variant": "#43474f",
+          "surface-container-highest": "#d8e3fb",
+          "secondary": "#515f74",
+          "secondary-fixed": "#d5e3fc",
+          "on-tertiary-fixed-variant": "#723610",
+          "on-secondary-fixed-variant": "#3a485b",
+          "inverse-surface": "#263143",
+          "outline": "#737780",
+          "secondary-container": "#d5e3fc"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body { font-family: 'Public Sans', sans-serif; }
+  .font-label { font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+  <div class="flex items-center space-x-8"></div>
+  <div class="flex items-center space-x-4">
+    <div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+      <a href="officialprofile.html">
+        <img alt="Administrator Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+  <div class="px-6 mb-8">
+    <h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+    <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+  </div>
+  <nav class="flex-1 px-2 space-y-1">
+    <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="dashboardofficial.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="flex items-center space-x-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+      <span class="material-symbols-outlined">group</span>
+      <span>User Profiles</span>
+    </a>
+    <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialfacilities.html">
+      <span class="material-symbols-outlined">domain</span>
+      <span>Facilities</span>
+    </a>
+    <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialinventory.html">
+      <span class="material-symbols-outlined">inventory_2</span>
+      <span>Inventory</span>
+    </a>
+    <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+      <span class="material-symbols-outlined">event_available</span>
+      <span>Reservations</span>
+    </a>
+    <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+      <span class="material-symbols-outlined">analytics</span>
+      <span>Events</span>
+    </a>
+    <!--
+    <a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+      <span class="material-symbols-outlined">history_edu</span>
+      <span>Logs</span>
+    </a>
+  -->
+  </nav>
+  <!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-1 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative">
+
+  <div class="backdrop-blur-sm px-8 py-2 text-[15px] font-bold uppercase tracking-[0.2em] text-on-surface-variant border-b border-outline-variant/10">
+    Navigation / Resident Profile
+  </div>
+
+  <div class="p-8 max-w-7xl mx-auto space-y-12">
+
+    <!-- Header -->
+    <div class="max-w-7xl mx-auto mb-10">
+      
+        <h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">Resident Directory</h2>
+        <p class="text-on-surface-variant text-lg leading-relaxed">
+          Manage the demographic profiles and verification status for all citizens within the Poblacion administrative district.
+        </p>
+    
+  </div>
+
+    <!-- Metrics Summary -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+        <div class="absolute -right-4 -bottom-4 opacity-10">
+          <span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+        </div>
+        <p class="font-label text-on-surface-variant uppercase tracking-widest text-xs font-bold mb-1">Verified Users</p>
+        <h3 id="residentCount" class="text-4xl font-headline font-black text-primary">
+    0
+</h3>
+        <div class="mt-4 flex items-center text-primary-container text-sm font-bold">
+          <span class="material-symbols-outlined text-sm mr-1">check_circle</span>
+          <span>All records up to date</span>
+        </div>
+      </div>
+      <div class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden border-l-4 border-tertiary-container/30">
+        <div class="absolute -right-4 -bottom-4 opacity-10">
+          <span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+        </div>
+        <p class="font-label text-on-surface-variant uppercase tracking-widest text-xs font-bold mb-1">Pending Verifications</p>
+        <h3 id="pendingResidentsCount" class="text-4xl font-headline font-black text-primary">
+    0
+</h3>
+        <div class="mt-4 flex items-center text-tertiary-container text-sm font-bold">
+          <span class="material-symbols-outlined text-sm mr-1">schedule</span>
+          <span>Average wait: 48h</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PENDING USERS TABLE ==================== -->
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-2 h-8 bg-amber-400 rounded-full"></div>
+          <h3 class="text-2xl font-headline font-extrabold text-primary">Pending Users</h3>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+            Awaiting Review
+          </span>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="bg-surface-container-low p-4 rounded-xl flex flex-col lg:flex-row lg:items-center gap-4 mb-4">
+        <div class="flex-1 relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+          <input
+            id="pendingSearchInput"
+            class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 font-label focus:ring-2 focus:ring-primary transition-all"
+            placeholder="Search pending users by name or email..."
+            type="text"
+          />
+        </div>
+        <button
+          id="pendingRefreshBtn"
+          class="p-2 text-on-surface-variant hover:text-primary transition-colors shrink-0"
+        >
+          <span class="material-symbols-outlined">refresh</span>
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-amber-50 border-b border-amber-100">
+              <tr>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-amber-800">Resident</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-amber-800">Email</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-amber-800">Status</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-amber-800">Registration Date</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-amber-800 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTableBody" class="divide-y divide-outline-variant/10"></tbody>
+          </table>
+        </div>
+        <div class="bg-surface-container-low px-6 py-4 flex items-center justify-between">
+          <p id="pendingPaginationInfo" class="text-sm font-label text-on-surface-variant">Loading...</p>
+          <div id="pendingPaginationContainer" class="flex items-center space-x-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== APPROVED USERS TABLE ==================== -->
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-2 h-8 bg-emerald-500 rounded-full"></div>
+          <h3 class="text-2xl font-headline font-extrabold text-primary">Approved Users</h3>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Verified
+          </span>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="bg-surface-container-low p-4 rounded-xl flex flex-col lg:flex-row lg:items-center gap-4 mb-4">
+        <div class="flex-1 relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+          <input
+            id="approvedSearchInput"
+            class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 font-label focus:ring-2 focus:ring-primary transition-all"
+            placeholder="Search approved users by name or email..."
+            type="text"
+          />
+        </div>
+        <button
+          id="approvedRefreshBtn"
+          class="p-2 text-on-surface-variant hover:text-primary transition-colors shrink-0"
+        >
+          <span class="material-symbols-outlined">refresh</span>
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-emerald-50 border-b border-emerald-100">
+              <tr>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-emerald-800">Resident</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-emerald-800">Email</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-emerald-800">Status</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-emerald-800">Registration Date</th>
+                <th class="py-4 px-6 font-label text-[11px] font-black uppercase tracking-widest text-emerald-800 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="approvedTableBody" class="divide-y divide-outline-variant/10"></tbody>
+          </table>
+        </div>
+        <div class="bg-surface-container-low px-6 py-4 flex items-center justify-between">
+          <p id="approvedPaginationInfo" class="text-sm font-label text-on-surface-variant">Loading...</p>
+          <div id="approvedPaginationContainer" class="flex items-center space-x-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface/95 backdrop-blur-md border-t border-outline-variant/20 flex items-center justify-around z-50">
+  <a class="flex flex-col items-center text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="text-[10px] font-bold">Dash</span>
+  </a>
+  <a class="flex flex-col items-center text-primary" href="#">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+    <span class="text-[10px] font-bold">Users</span>
+  </a>
+  <button class="w-12 h-12 bg-primary text-on-primary rounded-full -translate-y-4 flex items-center justify-center shadow-lg">
+    <span class="material-symbols-outlined">add</span>
+  </button>
+  <a class="flex flex-col items-center text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined">security</span>
+    <span class="text-[10px] font-bold">Logs</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined">settings</span>
+    <span class="text-[10px] font-bold">Setup</span>
+  </a>
+</nav>
+
+<!-- ==================== PENDING USER MODAL ==================== -->
+<div
+  id="pendingModal"
+  class="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200"
+>
+  <div class="relative bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col">
+
+    <!-- Modal Top Bar -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/20 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-6 bg-amber-400 rounded-full"></span>
+        <h2 class="font-headline font-extrabold text-lg text-primary">Pending User Review</h2>
+      </div>
+      <button
+        id="closePendingModal"
+        class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div id="pendingModalBody" class="overflow-y-auto px-6 py-6 flex-1">
+      <!-- Populated by JS -->
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== APPROVED USER MODAL ==================== -->
+<div
+  id="approvedModal"
+  class="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200"
+>
+  <div class="relative bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col">
+
+    <!-- Modal Top Bar -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/20 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-6 bg-emerald-500 rounded-full"></span>
+        <h2 class="font-headline font-extrabold text-lg text-primary">Resident Profile</h2>
+      </div>
+      <button
+        id="closeApprovedModal"
+        class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div id="approvedModalBody" class="overflow-y-auto px-6 py-6 flex-1">
+      <!-- Populated by JS -->
+    </div>
+
+  </div>
+</div>
+<script type="module" src="bottomleftprofile.js"></script>
+<script type="module" src="officialresidentprofilemanagement.js"></script>
+</body>
+</html>

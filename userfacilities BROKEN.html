@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Facilities &amp; Equipment | Sibulan Poblacion Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline-variant": "#c3c6d1",
+          "inverse-on-surface": "#ecf1ff",
+          "on-secondary": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-tertiary-container": "#d8885c",
+          "inverse-surface": "#263143",
+          "surface-bright": "#f9f9ff",
+          "secondary-fixed": "#d5e3fc",
+          "secondary": "#515f74",
+          "on-tertiary-fixed-variant": "#723610",
+          "error": "#ba1a1a",
+          "secondary-container": "#d5e3fc",
+          "tertiary-container": "#592300",
+          "on-secondary-fixed-variant": "#3a485b",
+          "on-primary-fixed": "#001b3c",
+          "surface-container": "#e7eeff",
+          "primary-fixed-dim": "#a7c8ff",
+          "primary": "#001e40",
+          "on-secondary-fixed": "#0d1c2e",
+          "on-tertiary-fixed": "#341100",
+          "surface-container-low": "#f0f3ff",
+          "tertiary-fixed-dim": "#ffb690",
+          "on-primary": "#ffffff",
+          "surface-variant": "#d8e3fb",
+          "primary-container": "#003366",
+          "on-primary-container": "#799dd6",
+          "surface-container-high": "#dee8ff",
+          "on-background": "#111c2d",
+          "on-secondary-container": "#57657a",
+          "tertiary-fixed": "#ffdbca",
+          "inverse-primary": "#a7c8ff",
+          "surface": "#f9f9ff",
+          "tertiary": "#381300",
+          "surface-tint": "#3a5f94",
+          "surface-dim": "#cfdaf2",
+          "on-primary-fixed-variant": "#1f477b",
+          "on-surface": "#111c2d",
+          "background": "#f9f9ff",
+          "on-tertiary": "#ffffff",
+          "on-error": "#ffffff",
+          "secondary-fixed-dim": "#b9c7df",
+          "surface-container-lowest": "#ffffff",
+          "outline": "#737780",
+          "on-surface-variant": "#43474f",
+          "on-error-container": "#93000a",
+          "surface-container-highest": "#d8e3fb",
+          "primary-fixed": "#d5e3ff"
+        },
+        borderRadius: {
+          DEFAULT: "0.125rem",
+          lg: "0.25rem",
+          xl: "0.5rem",
+          full: "0.75rem"
+        },
+        fontFamily: {
+          headline: ["Public Sans"],
+          display: ["Public Sans"],
+          body: ["Public Sans"],
+          label: ["Inter"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* ===================== BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --navy: #001e40;
+    --navy-light: #003366;
+    --navy-dim: #1f477b;
+    --surface: #f9f9ff;
+    --surface-low: #f0f3ff;
+    --surface-mid: #e7eeff;
+    --surface-high: #dee8ff;
+    --surface-highest: #d8e3fb;
+    --outline: #737780;
+    --outline-var: #c3c6d1;
+    --on-surface: #111c2d;
+    --on-surface-var: #43474f;
+    --secondary-cont: #d5e3fc;
+    --error: #ba1a1a;
+    --error-cont: #ffdad6;
+    --white: #ffffff;
+    --r: 8px;
+    --r-lg: 12px;
+  }
+
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+
+  body {
+    font-family: 'Public Sans', sans-serif;
+    background: var(--surface);
+    color: var(--on-surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===================== TOP NAV ===================== */
+  .topnav {
+    height: 56px;
+    background: rgba(249,249,255,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid var(--outline-var);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px 0 280px;
+    flex-shrink: 0;
+    z-index: 50;
+  }
+  .topnav-brand { font-size: 13px; color: var(--on-surface-var); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .topnav-right { display: flex; align-items: center; gap: 12px; }
+  .topnav-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--outline-var); }
+  .topnav-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ===================== SIDEBAR ===================== */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 256px;
+    height: 100vh;
+    background: #f1f5f9;
+    border-right: 0.5px solid rgba(203,213,225,.5);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    z-index: 60;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px 24px;
+    border-bottom: 0.5px solid rgba(203,213,225,.4);
+    margin-bottom: 8px;
+  }
+  .sidebar-logo img { width: 44px; height: 44px; object-fit: contain; }
+  .sidebar-logo-text h1 { font-size: 13px; font-weight: 900; color: #1e3a5f; text-transform: uppercase; letter-spacing: .12em; line-height: 1.2; }
+  .sidebar-logo-text p { font-size: 10px; color: var(--on-surface-var); text-transform: uppercase; letter-spacing: .1em; opacity: .7; margin-top: 2px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 24px;
+    margin: 1px 8px;
+    border-radius: var(--r-lg);
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    text-decoration: none;
+    transition: all .15s;
+    cursor: pointer;
+  }
+  .nav-item:hover { background: #e2e8f0; transform: translateX(2px); }
+  .nav-item.active {
+    background: var(--white);
+    color: var(--navy);
+    font-weight: 700;
+    border-left: 3px solid var(--navy);
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    margin-left: 0;
+    padding-left: 21px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .nav-item .material-symbols-outlined { font-size: 20px; }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 16px 16px 0;
+    border-top: 0.5px solid rgba(203,213,225,.4);
+  }
+  .user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: rgba(203,213,225,.3);
+    border-radius: var(--r-lg);
+    margin-bottom: 8px;
+  }
+  .user-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #2563eb; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; overflow: hidden; flex-shrink: 0;
+  }
+  .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .user-name { font-size: 13px; font-weight: 700; color: #1e293b; }
+  .user-role { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--on-surface-var); }
+  .logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--r-lg);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--error);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .logout-btn:hover { background: var(--error-cont); transform: translateX(2px); }
+
+  /* ===================== MAIN LAYOUT ===================== */
+.main-wrap {
+    margin-left: 256px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: calc(100vh - 56px);
+}
+
+  /* ===================== LEFT PANEL ===================== */
+.panel-left {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 0.5px solid var(--outline-var);
+    background: var(--white);
+}
+
+.reserve-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.reserve-calendar {
+    width: 380px;
+    flex-shrink: 0;
+}
+
+.reserve-content {
+    flex: 1;
+}
+  .panel-left-header {
+    padding: 22px 24px 16px;
+    border-bottom: 0.5px solid var(--outline-var);
+    flex-shrink: 0;
+  }
+  .panel-left-header h1 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .panel-left-header p { font-size: 12px; color: var(--on-surface-var); line-height: 1.5; }
+  .panel-left-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--outline-var) transparent;
+  }
+  .panel-left-body::-webkit-scrollbar { width: 4px; }
+  .panel-left-body::-webkit-scrollbar-thumb { background: var(--outline-var); border-radius: 2px; }
+
+  /* ===================== FACILITY CARD (LEFT) ===================== */
+  .facility-card {
+    background: var(--surface-low);
+    border: 1px solid var(--outline-var);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .facility-card:hover { border-color: var(--navy-dim); box-shadow: 0 2px 8px rgba(0,30,64,.08); }
+  .facility-card.selected { border: 2px solid var(--navy); box-shadow: 0 0 0 3px rgba(0,30,64,.08); }
+  .fac-img { width: 100%; height: 140px; object-fit: cover; display: block; background: var(--surface-mid); }
+  .fac-img-placeholder { width: 100%; height: 140px; background: var(--surface-mid); display: flex; align-items: center; justify-content: center; color: var(--outline); font-size: 36px; }
+  .fac-body { padding: 14px 16px 16px; }
+  .fac-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-dim); background: var(--surface-high); border-radius: 4px; padding: 2px 8px; display: inline-block; margin-bottom: 8px; }
+  .fac-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .fac-cap { font-size: 12px; color: var(--on-surface-var); margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+  .fac-desc { font-size: 12px; color: var(--on-surface-var); line-height: 1.5; margin-bottom: 12px; }
+  .fac-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; border-radius: 20px; padding: 3px 10px; }
+  .status-available { background: #eaf3de; color: #27500a; }
+  .status-partial { background: var(--secondary-cont); color: var(--navy-dim); }
+  .status-booked { background: var(--error-cont); color: var(--error); }
+  .fac-select-btn {
+    margin-top: 12px; width: 100%; background: var(--navy); color: #fff;
+    border: none; border-radius: var(--r); padding: 9px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: background .15s; font-family: inherit;
+  }
+  .fac-select-btn:hover { background: var(--navy-light); }
+  .fac-select-btn.selected-state { background: var(--secondary-cont); color: var(--navy); }
+
+  /* Spinner */
+  .spinner-wrap { display: flex; align-items: center; justify-content: center; padding: 48px; }
+  .spinner { width: 32px; height: 32px; border: 3px solid var(--outline-var); border-top-color: var(--navy); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===================== RIGHT PANEL ===================== */
+  .panel-right {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px 48px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--outline-var) transparent;
+  }
+  .panel-right::-webkit-scrollbar { width: 4px; }
+  .panel-right::-webkit-scrollbar-thumb { background: var(--outline-var); border-radius: 2px; }
+
+  /* Step headings */
+  .step-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-title { font-size: 18px; font-weight: 700; color: var(--navy); }
+  .step-sub { font-size: 13px; color: var(--on-surface-var); margin-bottom: 18px; margin-left: 38px; }
+
+  /* ===================== CALENDAR ===================== */
+  .cal-wrap { background: var(--white); border: 0.5px solid var(--outline-var); border-radius: var(--r-lg); padding: 20px; margin-bottom: 32px; }
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cal-month { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .cal-nav-btn { width: 32px; height: 32px; border: 0.5px solid var(--outline-var); background: var(--white); border-radius: var(--r); cursor: pointer; font-size: 18px; color: var(--on-surface-var); transition: background .15s; display: flex; align-items: center; justify-content: center; }
+  .cal-nav-btn:hover { background: var(--surface-low); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+  .cal-label { text-align: center; font-size: 10px; font-weight: 700; color: var(--outline); text-transform: uppercase; letter-spacing: .06em; padding: 4px 0; }
+  .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--r); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .cal-day.inactive { color: var(--outline-var); cursor: default; }
+  .cal-day.available { background: var(--surface-highest); color: var(--on-surface); }
+  .cal-day.available:hover { background: var(--surface-high); }
+  .cal-day.partial { background: var(--secondary-cont); color: var(--navy-dim); }
+  .cal-day.partial:hover { background: #b9c7df; }
+  .cal-day.booked { background: rgba(0,30,64,.08); color: var(--outline); cursor: not-allowed; }
+  .cal-day.selected { background: var(--navy) !important; color: #fff !important; box-shadow: 0 0 0 2px rgba(0,30,64,.2); }
+  .cal-legend { display: flex; gap: 16px; margin-top: 14px; font-size: 11px; color: var(--on-surface-var); }
+  .leg { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ===================== BOOKING MINI-CARDS ===================== */
+  .booking-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 10px; margin-bottom: 32px; }
+  .booking-mini-card {
+    background: var(--white); border: 1.5px solid var(--outline-var);
+    border-radius: var(--r); padding: 14px 12px; cursor: pointer;
+    transition: border-color .15s, box-shadow .15s; text-align: center;
+  }
+  .booking-mini-card:hover { border-color: var(--navy-dim); }
+  .booking-mini-card.selected { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0,30,64,.08); }
+  .bmc-code { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--navy-dim); margin-bottom: 4px; }
+  .bmc-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .bmc-cap { font-size: 11px; color: var(--on-surface-var); }
+  .bmc-check { margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--navy); }
+
+  /* ===================== EQUIPMENT ===================== */
+  .equip-section { background: var(--surface-low); border: 0.5px solid var(--outline-var); border-radius: var(--r-lg); padding: 20px; margin-bottom: 28px; }
+  .equip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .equip-item { background: var(--white); border: 0.5px solid var(--outline-var); border-radius: var(--r); padding: 12px; display: flex; align-items: center; justify-content: space-between; transition: background .15s; }
+  .equip-item:hover { background: var(--surface-low); }
+  .equip-item.added { border-color: var(--navy); background: rgba(0,30,64,.02); }
+  .equip-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--surface-mid); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--navy); flex-shrink: 0; }
+  .equip-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .equip-sub { font-size: 10px; color: var(--on-surface-var); }
+  .equip-toggle { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--outline-var); transition: color .15s; padding: 0; line-height: 1; }
+  .equip-toggle:hover, .equip-toggle.active { color: var(--navy); }
+
+  /* ===================== SUMMARY BOX ===================== */
+  .summary-box { background: var(--navy); color: #fff; border-radius: var(--r-lg); padding: 22px; }
+  .sum-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-bottom: 3px; }
+  .sum-val { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .sum-equip-item { font-size: 12px; display: flex; align-items: center; gap: 6px; opacity: .85; margin-bottom: 4px; }
+  .proceed-btn {
+    width: 100%; background: #fff; color: var(--navy); border: none;
+    border-radius: var(--r); padding: 13px; font-size: 14px; font-weight: 800;
+    letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
+    transition: background .15s; margin-top: 16px; font-family: inherit;
+  }
+  .proceed-btn:hover { background: var(--secondary-cont); }
+
+  /* ===================== MODAL ===================== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.55);
+    z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: var(--r-lg);
+    width: 100%; max-width: 820px; max-height: 92vh;
+    overflow-y: auto; display: flex; flex-direction: column;
+    scrollbar-width: thin; scrollbar-color: var(--outline-var) transparent;
+  }
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-thumb { background: var(--outline-var); border-radius: 2px; }
+  .modal-header {
+    background: var(--navy); color: #fff; padding: 20px 24px;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .modal-header h2 { font-size: 18px; font-weight: 700; }
+  .modal-close { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; opacity: .7; line-height: 1; padding: 0; }
+  .modal-close:hover { opacity: 1; }
+  .modal-body { padding: 24px; }
+
+  .modal-sec { border-bottom: 0.5px solid var(--outline-var); padding-bottom: 22px; margin-bottom: 22px; }
+  .modal-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .modal-sec-title { font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .full-col { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 11px; color: var(--on-surface-var); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .field input, .field select, .field textarea {
+    border: 0.5px solid var(--outline-var); border-radius: var(--r);
+    padding: 9px 12px; font-size: 13px; font-family: 'Public Sans', sans-serif;
+    color: var(--on-surface); background: var(--surface-low);
+    transition: border-color .15s; width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--navy); }
+  .field textarea { resize: vertical; min-height: 72px; }
+  .field-readonly { background: var(--surface-highest) !important; color: var(--on-surface-var) !important; cursor: default; }
+
+  /* Status radios */
+  .radio-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .radio-label { display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; color: var(--on-surface); }
+
+  /* Progress tracker */
+  .prog-track { display: flex; align-items: flex-start; margin-top: 14px; }
+  .prog-step { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .prog-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid var(--outline-var);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--outline);
+    background: var(--white); position: relative; z-index: 1;
+  }
+  .prog-circle.done { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .prog-circle.active { border-color: var(--navy); color: var(--navy); }
+  .prog-line { flex: 1; height: 2px; background: var(--outline-var); margin-top: 15px; }
+  .prog-line.done { background: var(--navy); }
+  .prog-step-label { font-size: 10px; color: var(--on-surface-var); text-align: center; font-weight: 600; margin-top: 2px; }
+
+  /* Facility info in modal */
+  .fac-info-block {
+    background: var(--surface-low); border-radius: var(--r); padding: 14px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .fac-info-img { width: 120px; height: 80px; border-radius: var(--r); overflow: hidden; flex-shrink: 0; background: var(--surface-mid); display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--outline); }
+  .fac-info-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Time banner */
+  .time-banner { border-radius: var(--r); padding: 10px 14px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .time-ok { background: #eaf3de; border: 0.5px solid #c0dd97; color: #27500a; }
+  .time-conflict { background: var(--error-cont); border: 0.5px solid #f7c1c1; color: var(--error); display: none; }
+
+  /* Equipment table */
+  .equip-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .equip-table th { background: var(--surface-low); padding: 8px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--on-surface-var); text-align: left; }
+  .equip-table td { padding: 10px 12px; border-bottom: 0.5px solid var(--outline-var); }
+  .equip-table tr:last-child td { border-bottom: none; }
+
+  /* Upload */
+  .upload-zone {
+    border: 1.5px dashed var(--outline-var); border-radius: var(--r);
+    padding: 14px; text-align: center; font-size: 12px; color: var(--on-surface-var);
+    cursor: pointer; transition: border-color .15s;
+  }
+  .upload-zone:hover { border-color: var(--navy); }
+  .upload-item {
+    background: var(--surface-low); border: 0.5px solid var(--outline-var);
+    border-radius: var(--r); padding: 7px 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; margin-top: 6px;
+  }
+  .upload-item-preview { color: var(--navy-dim); font-weight: 600; cursor: pointer; font-size: 11px; }
+
+  /* Remarks */
+  .remarks-block { background: var(--surface-low); border-radius: var(--r); padding: 14px; font-size: 13px; color: var(--on-surface-var); font-style: italic; }
+
+  /* Action buttons */
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { border-radius: var(--r); padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; border: none; display: flex; align-items: center; gap: 6px; transition: background .15s; }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-outline { background: none; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn-outline:hover { background: var(--surface-low); }
+  .btn-danger { background: none; color: var(--error); border: 1.5px solid var(--error); }
+  .btn-danger:hover { background: var(--error-cont); }
+
+  /* material icons */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+</style>
+</head>
+<body>
+
+<!-- =================== SIDEBAR =================== -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="https://raw.githubusercontent.com/Champ380/Sibulan-Portal-Website/refs/heads/main/logo__1_-removebg-preview.png" alt="Sibulan Poblacion Logo">
+    <div class="sidebar-logo-text">
+      <h1>Barangay Portal</h1>
+      <p>Sibulan, Poblacion</p>
+    </div>
+  </div>
+  <nav style="flex:1;padding:0 8px;">
+    <a class="nav-item" href="dashboarduser.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item active" href="userfacilities.html">
+      <span class="material-symbols-outlined">domain</span>
+      <span>Facilities</span>
+    </a>
+    <a class="nav-item" href="#">
+      <span class="material-symbols-outlined">event_available</span>
+      <span>My Bookings</span>
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="user-card">
+      <div class="user-avatar">
+        <img id="user_avatar" src="" alt="" class="hidden" id="avatarImg">
+        <span id="user_initial">U</span>
+      </div>
+      <div>
+        <div class="user-name" id="user_name">Loading...</div>
+        <div class="user-role">Resident</div>
+      </div>
+    </div>
+    <button class="logout-btn" id="logout_btn">
+      <span class="material-symbols-outlined">logout</span>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- =================== TOP NAV =================== -->
+<header class="topnav">
+  <div class="topnav-brand">Sibulan Poblacion Portal / Facilities</div>
+  <div class="topnav-right">
+    <div class="topnav-avatar">
+      <a href="userprofile.html">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY" alt="Profile">
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- =================== MAIN CONTENT =================== -->
+<div class="main-wrap">
+
+  <!-- LEFT: Facilities Info -->
+  <div class="panel-left">
+    <div class="panel-left-header">
+      <h1>Community Facilities</h1>
+      <p>Select a space to begin your reservation. Tap any card to choose it.</p>
+    </div>
+    <div class="panel-left-body" id="facilityList">
+      <div class="spinner-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+
+    <!-- HEADER -->
+    <div style="margin-bottom:28px;">
+        <h1 style="font-size:26px;font-weight:800;color:var(--navy);margin-bottom:6px;">
+            Reserve Your Space
+        </h1>
+        <p style="font-size:14px;color:var(--on-surface-var);line-height:1.6;">
+            Complete the steps below to submit a facility reservation request.
+        </p>
+    </div>
+
+    <div class="reserve-layout">
+
+        <!-- LEFT SIDE -->
+        <div class="reserve-calendar">
+
+            <!-- STEP 1: Calendar -->
+            <div style="margin-bottom:32px;">
+                ...
+                your existing calendar code
+                ...
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="reserve-content">
+
+            <!-- STEP 2: Choose Space -->
+            <div style="margin-bottom:32px;">
+                ...
+            </div>
+
+            <!-- STEP 3: Equipment -->
+            <div class="equip-section" style="margin-bottom:32px;">
+                ...
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="summary-box">
+                ...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div><!-- /main-wrap -->
+
+
+<!-- =================== BOOKING DETAILS MODAL =================== -->
+<div class="modal-overlay" id="bookingCards">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle">Booking Details</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&#10005;</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- 1. BOOKING INFORMATION -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-id-badge" style="font-size:16px;" aria-hidden="true"></i>
+          Booking information
+        </div>
+        <div class="two-col" style="margin-bottom:14px;">
+          <div class="field">
+            <label>Booking ID</label>
+            <input class="field-readonly" readonly id="mBkId" value="BK-2026-0012">
+          </div>
+          <div class="field">
+            <label>Date submitted</label>
+            <input class="field-readonly" readonly id="mBkDate">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>Reservation status</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="res_status" value="pending" checked> Pending</label>
+            <label class="radio-label"><input type="radio" name="res_status" value="approved"> Approved</label>
+            <label class="radio-label"><input type="radio" name="res_status" value="rejected"> Rejected</label>
+            <label class="radio-label"><input type="radio" name="res_status" value="completed"> Completed</label>
+            <label class="radio-label"><input type="radio" name="res_status" value="cancelled"> Cancelled</label>
+          </div>
+        </div>
+        <!-- Approval Workflow Progress -->
+        <div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--on-surface-var);margin-bottom:10px;">Approval workflow</div>
+          <div class="prog-track">
+            <div class="prog-step">
+              <div class="prog-circle done">
+                <i class="ti ti-check" style="font-size:14px;"></i>
+              </div>
+              <div class="prog-step-label">Submitted</div>
+            </div>
+            <div class="prog-line done"></div>
+            <div class="prog-step">
+              <div class="prog-circle active">2</div>
+              <div class="prog-step-label">Under review</div>
+            </div>
+            <div class="prog-line"></div>
+            <div class="prog-step">
+              <div class="prog-circle">3</div>
+              <div class="prog-step-label">Approved</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. RESIDENT INFORMATION -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-user" style="font-size:16px;" aria-hidden="true"></i>
+          Resident information
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Full name</label>
+            <input type="text" id="mName" placeholder="e.g. Juan dela Cruz">
+          </div>
+          <div class="field">
+            <label>Contact number</label>
+            <input type="tel" id="mContact" placeholder="+63 9XX XXX XXXX">
+          </div>
+          <div class="field">
+            <label>Email address</label>
+            <input type="email" id="mEmail" placeholder="email@example.com">
+          </div>
+          <div class="field">
+            <label>Resident ID <span style="font-weight:400;opacity:.6;">(optional)</span></label>
+            <input type="text" id="mResidentId" placeholder="SIB-XXXX-XXXX">
+          </div>
+          <div class="field full-col">
+            <label>Purok / Zone</label>
+            <select id="mPurok">
+              <option value="">Select purok...</option>
+              <option>Purok 1</option>
+              <option>Purok 2</option>
+              <option>Purok 3</option>
+              <option>Purok 4</option>
+              <option>Purok 5</option>
+              <option>Purok 6</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. FACILITY INFORMATION -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-building-community" style="font-size:16px;" aria-hidden="true"></i>
+          Facility information
+        </div>
+        <div class="fac-info-block">
+          <div style="flex:1;">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy-dim);background:var(--surface-high);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:6px;" id="mFacCode">–</div>
+            <div style="font-size:17px;font-weight:700;color:var(--navy);margin-bottom:4px;" id="mFacName">No facility selected</div>
+            <div style="font-size:12px;color:var(--on-surface-var);margin-bottom:2px;" id="mFacLoc"></div>
+            <div style="font-size:12px;color:var(--on-surface-var);margin-bottom:8px;" id="mFacCap"></div>
+            <div id="mFacStatus"></div>
+          </div>
+          <div class="fac-info-img" id="mFacImgWrap">
+            <i class="ti ti-building" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. RESERVATION SCHEDULE -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-calendar-event" style="font-size:16px;" aria-hidden="true"></i>
+          Reservation schedule
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Event date</label>
+            <input type="date" id="mDate" onchange="calcDuration()">
+          </div>
+          <div class="field">
+            <label>Duration (auto-calculated)</label>
+            <input class="field-readonly" readonly id="mDuration" value="–">
+          </div>
+          <div class="field">
+            <label>Start time</label>
+            <input type="time" id="mStart" oninput="calcDuration()">
+          </div>
+          <div class="field">
+            <label>End time</label>
+            <input type="time" id="mEnd" oninput="calcDuration()">
+          </div>
+        </div>
+        <div class="time-banner time-ok" id="timeRemaining" style="display:none;">
+          <i class="ti ti-clock" style="font-size:15px;" aria-hidden="true"></i>
+          <span id="timeRemainingText"></span>
+        </div>
+        <div class="time-banner time-conflict" id="conflictWarn">
+          <i class="ti ti-alert-triangle" style="font-size:15px;" aria-hidden="true"></i>
+          This timeslot may conflict with an existing booking. Please verify.
+        </div>
+      </div>
+
+      <!-- 5. EVENT DETAILS -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-speakerphone" style="font-size:16px;" aria-hidden="true"></i>
+          Event details
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Event title</label>
+            <input type="text" id="mEvTitle" placeholder="e.g. Barangay Health Seminar">
+          </div>
+          <div class="field">
+            <label>Event type</label>
+            <select id="mEvType">
+              <option value="">Select type...</option>
+              <option>Birthday</option>
+              <option>Seminar</option>
+              <option>Barangay Assembly</option>
+              <option>Sports Event</option>
+              <option>Workshop</option>
+              <option>Cultural Program</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Expected attendees</label>
+            <input type="number" id="mAttendees" placeholder="e.g. 150" min="1">
+          </div>
+          <div class="field full-col">
+            <label>Description / notes</label>
+            <textarea id="mNotes" placeholder="Additional details about your event..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. BORROWED EQUIPMENT -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-package" style="font-size:16px;" aria-hidden="true"></i>
+          Borrowed equipment
+        </div>
+        <div id="mEquipTable">
+          <div style="font-size:13px;color:var(--on-surface-var);font-style:italic;">No equipment selected.</div>
+        </div>
+      </div>
+
+      <!-- 7. UPLOADED REQUIREMENTS -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-paperclip" style="font-size:16px;" aria-hidden="true"></i>
+          Uploaded requirements
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--on-surface-var);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px;">Valid ID</div>
+            <div class="upload-zone" onclick="triggerUpload('idUpload')">
+              <i class="ti ti-upload" style="font-size:22px;margin-bottom:4px;display:block;" aria-hidden="true"></i>
+              Click to upload
+            </div>
+            <input type="file" id="idUpload" style="display:none" onchange="showFile(this,'idFiles')">
+            <div id="idFiles"></div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--on-surface-var);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px;">Permit documents</div>
+            <div class="upload-zone" onclick="triggerUpload('permitUpload')">
+              <i class="ti ti-upload" style="font-size:22px;margin-bottom:4px;display:block;" aria-hidden="true"></i>
+              Click to upload
+            </div>
+            <input type="file" id="permitUpload" style="display:none" onchange="showFile(this,'permitFiles')">
+            <div id="permitFiles"></div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--on-surface-var);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px;">Proof of residency</div>
+            <div class="upload-zone" onclick="triggerUpload('residencyUpload')">
+              <i class="ti ti-upload" style="font-size:22px;margin-bottom:4px;display:block;" aria-hidden="true"></i>
+              Click to upload
+            </div>
+            <input type="file" id="residencyUpload" style="display:none" onchange="showFile(this,'residencyFiles')">
+            <div id="residencyFiles"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. APPROVAL REMARKS -->
+      <div class="modal-sec">
+        <div class="modal-sec-title">
+          <i class="ti ti-message-dots" style="font-size:16px;" aria-hidden="true"></i>
+          Approval remarks
+        </div>
+        <div class="remarks-block" id="mRemarks">
+          Awaiting review. Remarks from barangay staff will appear here once processed.
+        </div>
+      </div>
+
+      <!-- 9. ACTION BUTTONS -->
+      <div class="modal-sec" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">
+        <div class="modal-sec-title">
+          <i class="ti ti-adjustments-horizontal" style="font-size:16px;" aria-hidden="true"></i>
+          Actions
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="submitBooking()">
+            <i class="ti ti-send" aria-hidden="true"></i> Submit booking
+          </button>
+          <button class="btn btn-outline">
+            <i class="ti ti-download" aria-hidden="true"></i> Download receipt
+          </button>
+          <button class="btn btn-outline">
+            <i class="ti ti-edit" aria-hidden="true"></i> Edit booking
+          </button>
+          <button class="btn btn-danger" onclick="closeModal()">
+            <i class="ti ti-ban" aria-hidden="true"></i> Cancel
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+  </div><!-- /modal -->
+</div><!-- /modal-overlay -->
+
+
+
+</body>
+</html>

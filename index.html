@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibulan Poblacion Portal</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#d8e3fb",
+              "tertiary-fixed": "#ffdbca",
+              "primary": "#001e40",
+              "tertiary-container": "#592300",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#d8885c",
+              "on-primary-container": "#799dd6",
+              "secondary": "#515f74",
+              "on-secondary-container": "#57657a",
+              "surface-container-high": "#dee8ff",
+              "on-surface-variant": "#43474f",
+              "error": "#ba1a1a",
+              "inverse-primary": "#a7c8ff",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-tertiary": "#ffffff",
+              "surface": "#f9f9ff",
+              "on-background": "#111c2d",
+              "primary-fixed-dim": "#a7c8ff",
+              "inverse-on-surface": "#ecf1ff",
+              "inverse-surface": "#263143",
+              "on-tertiary-fixed": "#341100",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#d5e3fc",
+              "surface-container": "#e7eeff",
+              "on-tertiary-fixed-variant": "#723610",
+              "surface-tint": "#3a5f94",
+              "surface-container-low": "#f0f3ff",
+              "outline": "#737780",
+              "on-error": "#ffffff",
+              "secondary-fixed": "#d5e3fc",
+              "background": "#f9f9ff",
+              "on-surface": "#111c2d",
+              "on-secondary-fixed": "#0d1c2e",
+              "primary-container": "#003366",
+              "outline-variant": "#c3c6d1",
+              "tertiary": "#381300",
+              "on-primary-fixed-variant": "#1f477b",
+              "surface-dim": "#cfdaf2",
+              "on-secondary-fixed-variant": "#3a485b",
+              "tertiary-fixed-dim": "#ffb690",
+              "primary-fixed": "#d5e3ff",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#d8e3fb",
+              "surface-bright": "#f9f9ff",
+              "secondary-fixed-dim": "#b9c7df",
+              "on-primary-fixed": "#001b3c"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #001e40 0%, #003366 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface h-screen overflow-hidden">
+<!-- Main Content Area - Simplified and Centered -->
+<main class="relative h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- Video Background -->
+    <video
+        autoplay
+        muted
+        loop
+        playsinline
+        class="absolute inset-0 w-full h-full object-cover"
+    >
+        <source src="https://oqejihubrffoipiibgue.supabase.co/storage/v1/object/public/assets%20for%20the%20website/notmydroneshot%20(1)%20(1).mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Overlay -->
+    <div
+    class="
+    absolute
+    inset-0
+    bg-gradient-to-br
+    from-black/70
+    via-black/50
+    to-[#001e40]/70
+    "
+></div>
+
+    <!-- Content -->
+    <div class="relative z-10 w-full h-screen flex">
+
+    <!-- LEFT SIDE -->
+    <div class="hidden lg:flex flex-1 items-center justify-center px-16">
+
+        <div class="max-w-2xl text-white text-center">
+
+    <img
+        src="https://oqejihubrffoipiibgue.supabase.co/storage/v1/object/public/assets%20for%20the%20website/logo__1_-removebg-preview.png"
+        alt="Barangay Logo"
+        class="w-36 h-36 mx-auto mb-6"
+    >
+
+    <h1 class="text-5xl font-bold mb-4">
+        Welcome to Barangay Poblacion
+    </h1>
+
+            <p class="text-xl text-justify leading-relaxed text-white/90">
+                Access barangay services, announcements,
+                facility reservations, resident records,
+                and community updates through one secure portal.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div
+        class="
+        w-full
+        lg:w-[460px]
+        flex
+        items-center
+        justify-center
+        px-8
+        "
+    >
+
+
+<div class="w-full max-w-sm">
+<!-- Login Form Card -->
+<div
+    class="
+    bg-white
+    backdrop-blur-lg
+    rounded-2xl
+    p-6
+    shadow-2xl
+    border
+    border-white/20
+    relative
+    overflow-hidden
+    "
+>
+<div class="relative">
+<div class="mb-5 text-center">
+<h2 class="font-headline text-2xl font-bold text-primary">
+    Sign In
+</h2>
+<p class="text-slate-500 text-sm">
+    Enter your email and password to continue.
+</p>
+</div>
+<form class="space-y-4">
+<div class="space-y-2">
+<label class="block font-label text-sm font-semibold text-primary">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-blue-50 border-none rounded focus:ring-2 focus:ring-primary focus:bg-surface-container transition-all placeholder:text-outline/60 text-on-surface" placeholder="name@email.gov" id="email" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label text-sm font-semibold text-primary">Password</label>
+<a class="text-xs font-semibold text-primary hover:underline" href="forgotpass.html">Forgot password?</a>
+</div>  
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full pl-12 pr-4 py-4 bg-blue-50 border-none rounded focus:ring-2 focus:ring-primary focus:bg-surface-container transition-all placeholder:text-outline/60 text-on-surface" placeholder="••••••••" id="password" type="password"/>
+</div>
+</div>
+<button
+    id="loginBtn"
+    type="button"
+    class="
+    w-full
+    editorial-gradient
+    text-white
+    py-4
+    rounded-lg
+    font-bold
+    text-lg
+    hover:opacity-95
+    transition
+    "
+>
+    Sign In
+</button>
+<div class="mt-6 text-center">
+    <p class="text-sm text-gray-500">
+        Don't have an account?
+        <button
+            id="regisBtn"
+            type="button"
+            class="
+            font-semibold
+            text-primary
+            hover:underline
+            "
+        >
+            Register Here
+        </button>
+    </p>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 text-center text-xs text-white/80">
+    © 2026 Barangay Poblacion, Sibulan.
+    All Rights Reserved.
+</div>
+<div
+    class="
+    absolute
+    bottom-4
+    right-4
+    z-20
+    bg-black/40
+    backdrop-blur-sm
+    text-white
+    text-xs
+    px-3
+    py-2
+    rounded-lg
+    "
+>
+    Video courtesy of
+    <a
+        href="https://www.youtube.com/watch?v=bfPdsaCB17E"
+        target="_blank"
+        class="underline hover:text-blue-300"
+    >
+        Manyong Valencia vlog
+    </a>
+</div>
+</main>
+
+<script type="module" src="index.js"></script>
+</body>
+</html>

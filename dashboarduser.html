@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sibulan Poblacion Portal - Resident Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb690",
+              "surface-dim": "#cfdaf2",
+              "on-secondary-fixed-variant": "#3a485b",
+              "tertiary": "#381300",
+              "on-primary-fixed-variant": "#1f477b",
+              "primary-container": "#003366",
+              "outline-variant": "#c3c6d1",
+              "surface-bright": "#f9f9ff",
+              "secondary-fixed-dim": "#b9c7df",
+              "on-primary-fixed": "#001b3c",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#d8e3fb",
+              "primary-fixed": "#d5e3ff",
+              "surface-tint": "#3a5f94",
+              "surface-container-low": "#f0f3ff",
+              "surface-container": "#e7eeff",
+              "on-tertiary-fixed-variant": "#723610",
+              "secondary-container": "#d5e3fc",
+              "background": "#f9f9ff",
+              "on-surface": "#111c2d",
+              "on-secondary-fixed": "#0d1c2e",
+              "secondary-fixed": "#d5e3fc",
+              "outline": "#737780",
+              "on-error": "#ffffff",
+              "on-background": "#111c2d",
+              "surface": "#f9f9ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#341100",
+              "inverse-surface": "#263143",
+              "inverse-on-surface": "#ecf1ff",
+              "primary-fixed-dim": "#a7c8ff",
+              "secondary": "#515f74",
+              "on-tertiary-container": "#d8885c",
+              "on-primary-container": "#799dd6",
+              "error-container": "#ffdad6",
+              "tertiary-fixed": "#ffdbca",
+              "surface-variant": "#d8e3fb",
+              "tertiary-container": "#592300",
+              "primary": "#001e40",
+              "on-surface-variant": "#43474f",
+              "inverse-primary": "#a7c8ff",
+              "error": "#ba1a1a",
+              "surface-container-high": "#dee8ff",
+              "on-secondary-container": "#57657a"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+
+
+
+
+<body class="bg-surface text-on-surface antialiased">
+<!-- PAGE LOADER -->
+<div
+    id="page_loader"
+    class="fixed inset-0 bg-white/80 backdrop-blur-sm z-[9999] hidden items-center justify-center">
+
+    <div class="flex flex-col items-center gap-4">
+
+        <!-- SPINNER -->
+        <div
+            class="w-14 h-14 border-4 border-slate-200 border-t-primary rounded-full animate-spin">
+        </div>
+        
+        <!-- TEXT -->
+        <p class="text-sm font-bold tracking-widest uppercase text-primary">
+            Loading...
+        </p>
+
+    </div>
+</div>
+
+
+
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+<div class="flex items-center space-x-8">
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden lg:block">
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+<a href="userprofile.html">
+    <img alt="Administrator Profile" data-alt="professional portrait of a middle-aged male administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+</a>
+</div>
+</div>
+</header>
+<!-- SideNavBar 
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Sibulan Poblacion Admin</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Official Management</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="dashboarduser.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="userfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialbooking.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>My Bookings</span>
+</a>
+<div class="px-4 mt-auto pt-6 border-t border-slate-200/30">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg flex items-center justify-center space-x-2 font-bold mb-4 shadow-lg hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Entry</span>
+</button>
+<div class="space-y-1">
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg px-4 py-2 hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center space-x-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-2 hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</nav>
+</div>
+</div>
+</aside> -->
+
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8 flex items-center gap-3">
+
+    <!-- LOGO -->
+    <img
+        src="https://raw.githubusercontent.com/Champ380/Sibulan-Portal-Website/refs/heads/main/logo__1_-removebg-preview.png"
+        alt="Sibulan Poblacion Logo"
+        class="w-12 h-12 object-contain">
+
+    <!-- SYSTEM NAME -->
+    <div>
+        <h1 class="text-lg font-black text-blue-950 dark:text-white uppercase tracking-widest leading-tight">
+            Barangay Portal
+        </h1>
+
+        <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">
+            Sibulan, Poblacion
+        </p>
+    </div>
+
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="dashboarduser.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="userfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>My Bookings</span>
+</a>
+</nav>
+<!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-6 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+</aside>>
+
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-8 bg-surface">
+<!-- Institutional Breadcrumb -->
+<div class="bg-surface-container-highest/40 backdrop-blur-sm px-4 py-2 mb-8 inline-flex items-center rounded text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
+                Sibulan Poblacion Portal / Profile
+            </div>
+<!-- Dashboard Overview: Welcome Message -->
+<section class="mb-12">
+<div class="max-w-4xl">
+<h1 class="text-5xl font-extrabold text-primary tracking-tight mb-4">Welcome back, Juan.</h1>
+<p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl mb-8">Your local community is thriving. Here's a look at your current status and pending neighborhood requests.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="verified">verified</span>
+<h3 class="font-bold text-lg text-primary">Active Permits</h3>
+<p class="text-3xl font-black mt-1">02</p>
+<p class="text-xs text-on-surface-variant mt-2">Residential Renovation, Event</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="pending_actions">pending_actions</span>
+<h3 class="font-bold text-lg text-secondary">Recent Requests</h3>
+<p class="text-3xl font-black mt-1">01</p>
+<p class="text-xs text-on-surface-variant mt-2">Streetlight Repair (Pending)</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-primary-container">
+<span class="material-symbols-outlined text-primary-container mb-2" data-icon="event_available">event_available</span>
+<h3 class="font-bold text-lg text-primary-container">Next Event</h3>
+<p class="text-xl font-bold mt-1">Poblacion Cleanup</p>
+<p class="text-xs text-on-surface-variant mt-2">Saturday, 8:00 AM</p>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+<!-- Facilities Section -->
+<div class="lg:col-span-8">
+<div class="flex justify-between items-end mb-6">
+<h2 class="text-3xl font-black text-primary tracking-tight">Local Facilities</h2>
+<a class="text-sm font-bold text-primary hover:underline" href="#">View All Facilities</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- The Rooftop -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group shadow-sm">
+<div class="h-40 relative">
+<img alt="The Rooftop" class="w-full h-full object-cover transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk5YtzDbCvEDQXVfqV-QJles9pYr1QDmGGZZjIlcYdafcwAfvKVG2aSk-2QrOf1Zl4bE_lPpZeDjcuySj5XZv1FgIL_EWeTapUrvuSvQ-7nlBw8Cx6qwLKdF7K-ao5QKbFtxuXLN49nYYYkzBisuu-RUUidnrAIWd6SalJcVVwPp846K94PAPtpnR81DvPTJ74yjH1TLguhIvzxeJpGKJeoEBzvKQH9GEg0EYhmKLewg5X23WbC_TUOcHUWT0aSvQxul-LdpcUopA"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-lg mb-2">The Rooftop</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">An open-air space with panoramic views, perfect for evening social gatherings and community mixers.</p>
+<button class="w-full py-2 border border-primary text-primary font-bold rounded hover:bg-surface-container transition-colors">View Details</button>
+</div>
+</div>
+<!-- Multipurpose Room -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group shadow-sm">
+<div class="h-40 relative">
+<img alt="Multipurpose Room" class="w-full h-full object-cover transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKRyiOAC6CawIBkIaFrrNEVLpc3Os9lDT67TRVdg2pe7dDdbwlzN6xGHeBKgcyfVlVaKaMWxLd1A74BVQvGvJc329-G8ymz3oMQd2d_hlkunOBz74IM3S9dRwgAgjRppQFDU_9B9W58z9DCexhlLhfnDd30j2VzbJSBPcUPZXPMayVDoc6OAiFHR5n93cJtNuX-N90g4sHoFoEhALiGegJOdWX-ZvwEXUzS1yNTpcHRyCPCzjJAoT1hOwur2u5nbPzybLZTe2sgS4"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-lg mb-2">Multipurpose Room</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">Flexible indoor space designed for workshops, meetings, and small-scale indoor activities.</p>
+<button class="w-full py-2 border border-primary text-primary font-bold rounded hover:bg-surface-container transition-colors">View Details</button>
+</div>
+</div>
+<!-- Gymnasium -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group shadow-sm">
+<div class="h-40 relative">
+<img alt="Gymnasium" class="w-full h-full object-cover transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYHerHmIlRTMEJADFS_SQZfbBY3Doo3T0hhVllp8pXsqOJSKmfkqo6iEUyT65we8xlwe9hUYkkEUI3NUj3m5JPo89E0HTiksGrsKkemOpON9JL_7Vb6IR-CQKP70Ufk5y6AD4Sdu10vCysyhPhnqEsEW7ngePa9BoeT70rxGHRtTaQYNN6PYE8t9F8Xmiy_U7tC9HdV71qAK4ADTyr4WR2eic-gJVQODcLN-l2QoY-O0MwG0kVUAeWT0kSl9C4LWJOgFzQ9GNBqtg"/>
+</div>
+<div class="p-6">
+<h4 class="font-bold text-lg mb-2">Gymnasium</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">State-of-the-art sports facility equipped for basketball, badminton, and group fitness classes.</p>
+<button class="w-full py-2 border border-primary text-primary font-bold rounded hover:bg-surface-container transition-colors">View Details</button>
+</div>
+</div>
+<!-- Add New Facility (Placeholder) -->
+</div>
+</div>
+</div>
+<!-- Inventory Section -->
+<section class="mt-16">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-3xl font-black text-primary tracking-tight">Community Inventory</h2>
+<p class="text-on-surface-variant text-sm mt-1">Available equipment for community events and official usage.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container font-bold rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="request_quote">request_quote</span>
+                        Borrow Equipment
+                    </button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 text-xs font-black text-primary uppercase tracking-widest">Item Name</th>
+<th class="px-6 py-4 text-xs font-black text-primary uppercase tracking-widest">Total Quantity</th>
+<th class="px-6 py-4 text-xs font-black text-primary uppercase tracking-widest">Available</th>
+<th class="px-6 py-4 text-xs font-black text-primary uppercase tracking-widest">Condition</th>
+<th class="px-6 py-4 text-xs font-black text-primary uppercase tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-primary" data-icon="chair">chair</span>
+</div>
+<span class="font-bold text-on-surface">Plastic Chairs</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">500 units</td>
+<td class="px-6 py-4 font-bold text-primary">342 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Excellent
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded uppercase">In Stock</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-primary" data-icon="table_restaurant">table_restaurant</span>
+</div>
+<span class="font-bold text-on-surface">Foldable Tables</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">40 units</td>
+<td class="px-6 py-4 font-bold text-primary">12 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span> Good
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded uppercase">Low Stock</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-primary" data-icon="speaker_group">speaker_group</span>
+</div>
+<span class="font-bold text-on-surface">PA System</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">4 units</td>
+<td class="px-6 py-4 font-bold text-primary">0 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Mint
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded uppercase">All Borrowed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-primary" data-icon="videocam">videocam</span>
+</div>
+<span class="font-bold text-on-surface">Projector</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">2 units</td>
+<td class="px-6 py-4 font-bold text-primary">1 units</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span> Needs Cleaning
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded uppercase">Available</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#f9f9ff]/90 backdrop-blur-md flex justify-around items-center h-16 border-t border-outline-variant z-50">
+<a class="flex flex-col items-center gap-1 text-[#001e40] font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#43474f]" href="#">
+<span class="material-symbols-outlined" data-icon="home_work">home_work</span>
+<span class="text-[10px]">Facilities</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#43474f]" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px]">Inventory</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#43474f]" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px]">Profile</span>
+</a>
+</nav>
+</main>
+</div>
+<script type="module" src="bottomleftprofile.js"></script>
+<script type="module" src="loading.js"></script>>
+</body></html>

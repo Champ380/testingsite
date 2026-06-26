@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservations Management | GovReserve Admin</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="oBooking.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c3c6d1",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "secondary-fixed": "#d5e3fc",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "inverse-on-surface": "#ecf1ff",
+                        "on-tertiary-container": "#d8885c",
+                        "on-surface-variant": "#43474f",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#592300",
+                        "outline": "#737780",
+                        "primary-fixed": "#d5e3ff",
+                        "tertiary": "#381300",
+                        "surface-tint": "#3a5f94",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#a7c8ff",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "surface-variant": "#d8e3fb",
+                        "surface-dim": "#cfdaf2",
+                        "on-primary-fixed": "#001b3c",
+                        "on-primary-container": "#799dd6",
+                        "on-tertiary-fixed-variant": "#723610",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "surface-container": "#e7eeff",
+                        "secondary": "#515f74",
+                        "surface-bright": "#f9f9ff",
+                        "secondary-container": "#d5e3fc",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "inverse-surface": "#263143",
+                        "on-background": "#111c2d",
+                        "on-secondary-container": "#57657a",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#111c2d",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "primary": "#001e40",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#003366"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Inter"]
+            }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-layering {
+            background-color: #f0f3ff;
+        }
+ 
+        .calendar-day{
+          position: relative;
+          padding: 8px;
+          border-right: 1px solid rgb(0 0 0 / 0.08);
+          border-bottom: 1px solid rgb(0 0 0 / 0.08);
+          transition: 0.2s;
+          overflow: hidden;
+        }
+
+                .calendar-day:hover{
+          background: rgba(0,0,0,0.04);
+        }
+
+        .calendar-number{
+          font-size: 12px;
+          font-weight: bold;
+        }
+
+        .today{
+          background: rgba(59,130,246,0.15);
+        }
+
+        .other-month{
+          opacity: 0.35;
+        }
+
+        .event-dot{
+          width: 8px;
+          height: 8px;
+          border-radius: 999px;
+          background: #3b82f6;
+          margin-top: 6px;
+        }
+
+        .tooltip{
+          position: absolute;
+          left: 50%;
+          top: 10px;
+          transform: translateX(-50%) translateY(-110%);
+         background: #111827;
+        color: white;
+        padding: 10px;
+        border-radius: 10px;
+        width: 200px;
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+          font-size: 12px;
+        }
+
+        .calendar-day:hover .tooltip{
+          opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full ml-auto font-public-sans leading-relaxed tracking-tight">
+<div class="flex items-center space-x-8">
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden lg:block">
+</div>
+
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container/20">
+<a href="officialprofile.html">
+    <img alt="Administrator Profile" data-alt="professional portrait of a middle-aged male administrator in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3eRNk51NXHsiyilRkv2g5hjrQn5HCIMh7xu227oCA1jJlN-2YJpD6U3KGlS2qI_-NM8-gSOu8zT9hODI-yIZFcRQCeYQZ8VD_BeXHEOYmbnuqzk-1Ilx_CxqoKaHp3zmgtb1gAxfyn_rTzjLCJuv34xudZq3lX3dQgro3ams25C1qYRn5G59njRdDZT2aJvLm8a5LHWnzzY1nMuAUCddGWgNHH1ony7YidrxTl82VjCSpJFqVufe5VDZPAQXCpL4X7xLCzS-TQEY"/>
+</a>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-[60] bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-slate-200/50 dark:border-slate-800/50 font-public-sans text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-950 dark:text-white uppercase tracking-widest">Barangay Portal</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 opacity-70">Sibulan, Poblacion</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="dashboardofficial.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialresidentprofilemanagement.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>User Profiles</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialfacilities.html">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialinventory.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center space-x-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-white rounded-l-none rounded-r-full shadow-sm font-bold border-l-4 border-blue-900 px-4 py-3 transition-transform duration-150" href="officialbooking.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Reservations</span>
+</a>
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officialevent.html">
+<span class="material-symbols-outlined">analytics</span>
+<span>Events</span>
+</a>
+
+<a class="flex items-center space-x-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg mx-2 my-1 px-4 py-3 hover:translate-x-1 transition-transform duration-150" href="officiallogs.html">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Logs</span>
+</a>
+
+</nav>
+</div>
+</div>
+<!-- BOTTOM SIDEBAR -->
+<div class="px-4 mt-auto pt-1 border-t border-slate-200/30">
+
+    <!-- USER CARD -->
+    <div
+        class="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/50">
+
+        <!-- AVATAR -->
+        <div
+            class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center overflow-hidden font-bold">
+
+            <!-- IMAGE -->
+            <img
+                id="user_avatar"
+                src=""
+                alt="Profile Avatar"
+                class="w-full h-full object-cover hidden">
+
+            <!-- FALLBACK INITIAL -->
+            <span id="user_initial">
+                U
+            </span>
+        </div>
+
+        <!-- USER INFO -->
+        <div class="min-w-0">
+
+            <h2
+                id="user_name"
+                class="text-sm font-bold text-slate-800 dark:text-white truncate">
+                Loading...
+            </h2>
+
+            <p
+                id="user_role"
+                class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Resident
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+        id="logout_btn"
+        class="w-full flex items-center gap-3 text-error hover:bg-error-container/20 rounded-lg px-4 py-3 hover:translate-x-1 transition-transform duration-150">
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <span>
+            Logout
+        </span>
+    </button>
+
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- Institutional Breadcrumb -->
+<div class="backdrop-blur-sm pl-4 px-8 py-2 text-[15px] font-bold uppercase tracking-[0.2em] text-on-surface-variant border-b border-outline-variant/10">
+            Navigation / Booking
+        </div>
+
+<!-- Content Area -->
+<div class="p-4 max-w-7xl mx-auto ml-0 space-y-12">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div class="">
+<h1 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">Reservation Management</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">Oversee and coordinate all facility reservations across the Sibulan Poblacion jurisdiction. Manage resident requests and maintain venue schedules.</p>
+</div>
+</div>
+<!-- Stats Overview - Tonal Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-label-md font-medium text-on-secondary-container mb-1">Pending Requests</p>
+<h3 class="text-4xl font-black text-primary">24</h3>
+<div class="mt-4 flex items-center gap-1 text-primary text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-primary/5 rotate-12">pending_actions</span>
+</div>
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-label-md font-medium text-on-secondary-container mb-1">Today's Reservations</p>
+<h3 class="text-4xl font-black text-primary">08</h3>
+<div class="mt-4 flex items-center gap-1 text-on-secondary-container text-sm">
+<span class="material-symbols-outlined text-sm">event_available</span>
+<span>Next: Rooftop (2:00 PM)</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-primary/5 rotate-12">today</span>
+</div>
+<div class=" text-on-primary p-6 rounded-xl relative overflow-hidden">
+</div>
+</div>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="bg-surface-container-lowest rounded-x l overflow-hidden shadow-sm border border-outline-variant/10 ml-4 mr-4" data-sync-source="supabase_bookings">
+<!-- CALENDAR HEADER -->
+<div class="flex items-center justify-between m-4">
+
+  <!-- PREV BUTTON -->
+  <button
+    id="prevMonth"
+    class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition"
+  >
+    ← Prev
+  </button>
+
+  <!-- MONTH TITLE -->
+  <h2
+    id="monthTitle"
+    class="text-xl font-bold text-primary"
+  >
+    May 2026
+  </h2>
+
+  <!-- NEXT BUTTON -->
+  <button
+    id="nextMonth"
+    class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition">
+    Next →
+  </button>
+
+</div>
+</div>
+</div>
+<!-- Calendar -->
+<!-- WEEK HEADER -->
+<div class="grid grid-cols-7 border-b border-outline-variant/10">
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Sun</div>
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Mon</div>
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Tue</div>
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Wed</div>
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Thu</div>
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Fri</div>
+  <div class="py-2 text-center text-xs font-bold text-on-secondary-container uppercase tracking-wider border-r border-outline-variant/10">Sat</div>
+</div>
+
+<!-- CALENDAR GRID -->
+<div
+  id="calendarGrid"
+  class="grid grid-cols-7 auto-rows-fr h-[600px] ml-4 mr-4"
+></div>
+<!-- Sync Footer -->
+<div class="px-6 py-3 bg-surface-container-low flex items-center justify-between border-t border-outline-variant/10">
+<div class="flex items-center gap-2 text-[10px] font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-primary"></span>
+            
+        </div>
+</div>
+</div>
+<!-- Booking Table - Asymmetric Card Container -->
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+<table class="w-full text-left border-collapse">
+<tr class="border-b border-slate-200">
+<tr class="bg-surface-container-low border-b border-outline-variant/10">
+<th class="px-6 py-4 text-xs font-bold text-on-secondary-container uppercase tracking-wider">Resident Name</th>
+<th class="px-6 py-4 text-xs font-bold text-on-secondary-container uppercase tracking-wider">Facility</th>
+<th class="px-6 py-4 text-xs font-bold text-on-secondary-container uppercase tracking-wider">Date &amp; Time Slot</th>
+<th class="px-6 py-4 text-xs font-bold text-on-secondary-container uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-on-secondary-container uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody
+    id="bookingsTableBody"
+    class="divide-y divide-slate-200 text-sm"
+></tbody>
+</tbody>
+</table>
+<!-- Pagination Placeholder -->
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between">
+<p class="text-xs font-medium text-on-surface-variant">Showing 4 of 24 pending booking requests</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-md text-xs font-bold text-primary bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface-container transition-colors">Previous</button>
+<div class="flex items-center gap-1">
+<span class="h-8 w-8 flex items-center justify-center rounded-md bg-primary text-on-primary text-xs font-bold">1</span>
+<span class="h-8 w-8 flex items-center justify-center rounded-md text-primary text-xs font-bold hover:bg-surface-container cursor-pointer transition-colors">2</span>
+<span class="h-8 w-8 flex items-center justify-center rounded-md text-primary text-xs font-bold hover:bg-surface-container cursor-pointer transition-colors">3</span>
+</div>
+<button class="px-3 py-1.5 rounded-md text-xs font-bold text-primary bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface-container transition-colors">Next</button>
+</div>
+</div>
+</div>
+
+</div>
+</main>
+
+<!-- ===========================
+     REVIEW RESERVATION MODAL
+=========================== -->
+
+<div
+    id="reviewModal"
+    class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-[999]">
+
+    <div
+        class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col animate-[fadeIn_.25s]">
+
+        <!-- HEADER -->
+        <div class="px-6 py-5 border-b flex items-center justify-between">
+
+            <div>
+
+                <div class="flex items-center gap-3">
+
+                    <h2 class="text-2xl font-bold text-slate-800">
+                        Reservation Review
+                    </h2>
+
+                    <span
+                        id="reviewStatus"
+                        class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
+                        Pending
+                    </span>
+
+                </div>
+
+                <p
+                    id="reviewBookingID"
+                    class="text-sm text-slate-500 mt-1">
+                    Booking ID
+                </p>
+
+            </div>
+
+
+
+        </div>
+
+        <!-- BODY -->
+        <div class="p-6 overflow-y-auto flex-1">
+
+            <div class="grid grid-cols-2 gap-6">
+
+                <!-- =======================
+                     RESIDENT INFORMATION
+                ======================== -->
+
+                <div
+                    class="border rounded-xl p-6 bg-slate-50">
+
+                    <h3
+                        class="font-bold text-lg mb-5 flex items-center gap-2">
+
+                        <span class="material-symbols-outlined">
+                            person
+                        </span>
+
+                        Resident Information
+
+                    </h3>
+
+                    <div class="space-y-4">
+
+                        <div>
+
+                            <p class="text-xs uppercase text-slate-500">
+                                Resident Name
+                            </p>
+
+                            <p
+                                id="residentName"
+                                class="font-semibold text-slate-800">
+                                -
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <p class="text-xs uppercase text-slate-500">
+                                Email
+                            </p>
+
+                            <p
+                                id="residentEmail"
+                                class="font-semibold">
+                                -
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <p class="text-xs uppercase text-slate-500">
+                                Contact Number
+                            </p>
+
+                            <p
+                                id="residentPhone"
+                                class="font-semibold">
+                                -
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- =======================
+                     RESERVATION DETAILS
+                ======================== -->
+
+                <div
+                    class="border rounded-xl p-6 bg-slate-50">
+
+                    <h3
+                        class="font-bold text-lg mb-5 flex items-center gap-2">
+
+                        <span class="material-symbols-outlined">
+                            event_available
+                        </span>
+
+                        Reservation Details
+
+                    </h3>
+
+                    <div class="space-y-4">
+
+                        <div>
+
+                            <p class="text-xs uppercase text-slate-500">
+                                Facility
+                            </p>
+
+                            <p
+                                id="reviewFacility"
+                                class="font-semibold">
+                                -
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <p class="text-xs uppercase text-slate-500">
+                                Date
+                            </p>
+
+                            <p
+                                id="reviewDate"
+                                class="font-semibold">
+                                -
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <p class="text-xs uppercase text-slate-500">
+                                Time
+                            </p>
+
+                            <p
+                                id="reviewTime"
+                                class="font-semibold">
+                                -
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =======================
+                 BORROWED ASSETS
+            ======================== -->
+
+            <div
+                class="border rounded-xl mt-8 overflow-hidden">
+
+                <div
+                    class="px-6 py-4 bg-slate-100 font-bold flex items-center gap-2">
+
+                    <span class="material-symbols-outlined">
+                        inventory_2
+                    </span>
+
+                    Borrowed Assets
+
+                </div>
+
+                <table class="w-full">
+
+                    <thead class="bg-slate-50">
+
+                        <tr>
+
+                            <th class="px-6 py-3 text-left text-sm">
+                                Asset
+                            </th>
+
+                            <th class="px-6 py-3 text-center text-sm w-40">
+                                Quantity
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="assetsTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="2"
+                                class="text-center py-8 text-slate-500">
+
+                                No assets requested.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div
+            class="px-6 py-5 border-t bg-slate-50 flex justify-between">
+
+            <button
+                onclick="closeReviewModal()"
+                class="px-6 py-3 rounded-lg border hover:bg-slate-100 transition">
+
+                Cancel
+
+            </button>
+
+            <div class="flex gap-3">
+
+                <button
+                    id="declineModalBtn"
+                    class="px-6 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold transition">
+
+                    Decline Reservation
+
+                </button>
+
+                <button
+                    id="approveModalBtn"
+                    class="px-6 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold transition">
+
+                    Approve Reservation
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script type="module" src="officialbooking.js"></script>
+<script type="module" src="bottomleftprofile.js"></script>
+</body></html>
